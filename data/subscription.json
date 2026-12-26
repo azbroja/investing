@@ -1,10 +1,10 @@
 {
-  "endpoint": "https://web.push.apple.com/QAOTzdCpSc9bHFOWG93Mn_nbQxwA_897Ov7DbXBI2gB46wUyALkwy7XgmU-bbcc49mwpwVH_FORcfMxLCReOSb50B9wPujMW1oeA6AY2NjKghh5bo0Xx8PpLEuXdw640286P68YNw8dhQWmvyXNrLpTAeX0AL5O6mSO1YJvmms4",
+  "endpoint": "https://web.push.apple.com/QPJrvVM8FE09AfGfqtRJfsQa374pM572TUzO8zCztTFhfLJyK8rruW4N3s0qKZN8DVRTR1Xl_kh-K91QF9m_411X9F7eaR56hRt_gpsGHrYcUtFiG2EqGXsGxa6OW_SC3yVxjr9woZAgaKjwQWyilkXgwX9mq7ahT3bVRemo8g0",
   "keys": {
-    "p256dh": "BIwH_m7MucRE_v3z5XzEuJJKHNSLJHqQuNDWBEUdqiDsA14F3NcFAHKVXfST8H7gYtPZCgx5kKEVSYvr9851tSk",
-    "auth": "wk8lHYmouNj_0Yie981hXw"
+    "p256dh": "BKJIWXoxw8jeJ38YD0T20wgoA8aSIdk-G9kRBLSYRuTL9M6rkRuwnhOLgPW8PkPwolbs3bEEsG-VRjohp-I5QU4",
+    "auth": "LPo1-0bHgI8bAbUUXXNqFw"
   },
   "expirationTime": null,
-  "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0.1 Mobile/15E148 Safari/604.1",
-  "savedAt": "2026-10-13T07:07:10.610Z"
+  "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.3.1 Mobile/15E148 Safari/604.1",
+  "savedAt": "2026-12-26T09:22:30.777Z"
 }
