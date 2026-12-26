@@ -1537,8 +1537,12 @@
           "volumeSpikeRatio": null,
           "tradesVerified": false
         }
-      ]
+      ],
+      "lastError": {
+        "message": "Nie udało się pobrać ani sparsować transakcji dla oml",
+        "at": "2026-12-26T10:24:06.820889+01:00"
+      }
     }
   },
-  "updatedAt": "2026-10-27T11:14:53.291498+01:00"
+  "updatedAt": "2026-12-26T10:24:06.820889+01:00"
 }

@@ -177,13 +177,13 @@
           "checkedAt": "2026-10-26T20:52:22.493826+01:00"
         },
         "09:35": {
-          "date": "2026-10-27",
-          "time": "11:14:54",
-          "close": 79458.0,
-          "open": 79458.0,
-          "high": 79458.0,
-          "low": 79458.0,
-          "checkedAt": "2026-10-27T11:14:53.291498+01:00"
+          "date": "2026-12-26",
+          "time": "10:24:09",
+          "close": 49101.0,
+          "open": 49101.0,
+          "high": 49101.0,
+          "low": 49101.0,
+          "checkedAt": "2026-12-26T10:24:06.820889+01:00"
         },
         "14:35": {
           "date": "2026-10-26",
@@ -195,40 +195,16 @@
           "checkedAt": "2026-10-26T15:02:06.593031+01:00"
         }
       },
-      "lastKey": "2026-10-27@09:35",
-      "lastCheck": "2026-10-27T11:14:53.291498+01:00",
-      "lastClose": 79458.0,
+      "lastKey": "2026-12-26@09:35",
+      "lastCheck": "2026-12-26T10:24:06.820889+01:00",
+      "lastClose": 49101.0,
       "lastAlert": {
-        "title": "BTC ↑ 80 520 USD",
-        "body": "Bitcoin: wzrost powyżej 80 000 USD. Open 80 520 USD, dzień: 80 520 USD–80 520 USD.",
-        "kind": "above",
-        "at": "2026-10-25T20:17:36.990063+01:00"
+        "title": "BTC ↓ 49 101 USD",
+        "body": "Bitcoin: spadek poniżej 75 000 USD. Open 49 101 USD, dzień: 49 101 USD–49 101 USD.",
+        "kind": "below",
+        "at": "2026-12-26T10:24:06.820889+01:00"
       },
       "historyPoints": [
-        {
-          "key": "2026-10-23@09:35",
-          "day": "2026-10-23",
-          "slot": "09:35",
-          "checkedAt": "2026-10-23T14:30:04.441009+02:00",
-          "marketDate": "2026-10-23",
-          "marketTime": "14:30:06",
-          "close": 81569.0,
-          "open": 81569.0,
-          "high": 81569.0,
-          "low": 81569.0
-        },
-        {
-          "key": "2026-10-23@17:35",
-          "day": "2026-10-23",
-          "slot": "17:35",
-          "checkedAt": "2026-10-23T19:23:42.511508+02:00",
-          "marketDate": "2026-10-23",
-          "marketTime": "19:23:44",
-          "close": 81696.0,
-          "open": 81696.0,
-          "high": 81696.0,
-          "low": 81696.0
-        },
         {
           "key": "2026-10-24@09:35",
           "day": "2026-10-24",
@@ -336,6 +312,18 @@
           "open": 79458.0,
           "high": 79458.0,
           "low": 79458.0
+        },
+        {
+          "key": "2026-12-26@09:35",
+          "day": "2026-12-26",
+          "slot": "09:35",
+          "checkedAt": "2026-12-26T10:24:06.820889+01:00",
+          "marketDate": "2026-12-26",
+          "marketTime": "10:24:09",
+          "close": 49101.0,
+          "open": 49101.0,
+          "high": 49101.0,
+          "low": 49101.0
         }
       ]
     }
@@ -344,13 +332,27 @@
     "activeAlertIds": [
       "etf_drawdown_sgln"
     ],
-    "alertHistory": {},
-    "lastCheck": "2026-12-26T10:09:15.658405+01:00",
+    "alertHistory": {
+      "etf_drawdown_sgln": "2026-12-26T10:24:06.820889+01:00"
+    },
+    "lastCheck": "2026-12-26T10:24:06.820889+01:00",
     "fxRate": 4.1227,
     "totalUsd": 0.0,
     "totalPln": 0.0,
     "pctToBreakEven": 21.28,
     "alertLevel": "yellow",
-    "alertCount": 1
+    "alertCount": 1,
+    "lastAlert": {
+      "title": "INVEST Alert: SGLN.L -17.1% od szczytu",
+      "body": "AKTYWNE ALERTY:\n🟡 SGLN.L -17.1% od szczytu — SGLN.L spadł o 17.07% od lokalnego szczytu (6655.00 GBp z 2026-08-24). Próg: -15.0%.\n\nWartość portfela: 0.00 USD / 0.00 PLN\nUSD/PLN: 4.1227 PLN | Próg break-even: 5.00 PLN (brakuje +21.28% / +0.8773 PLN)\nUwaga: ustaw liczbę jednostek (shares) w data/config.json, aby wyliczać wartość portfela i alokację.\n\nPozycje:\n- IB01.L: 123.20 USD | od szczytu: -1.08% | 0.0 szt. = 0.00 USD\n- IWDA.L: 141.25 USD | od szczytu: -5.73% | 0.0 szt. = 0.00 USD\n- CSPX.L: 799.88 USD | od szczytu: -5.76% | 0.0 szt. = 0.00 USD\n- SGLN.L: 70.62 USD (GBp→USD) | od szczytu: -17.07% | 0.0 szt. = 0.00 USD\n\nStan z: 2026-12-26T10:24:06.820889+01:00",
+      "level": "yellow",
+      "channels": [
+        "push"
+      ],
+      "alertIds": [
+        "etf_drawdown_sgln"
+      ],
+      "at": "2026-12-26T10:24:06.820889+01:00"
+    }
   }
 }
