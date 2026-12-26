@@ -339,5 +339,18 @@
         }
       ]
     }
+  },
+  "portfolio": {
+    "activeAlertIds": [
+      "etf_drawdown_sgln"
+    ],
+    "alertHistory": {},
+    "lastCheck": "2026-12-26T10:09:15.658405+01:00",
+    "fxRate": 4.1227,
+    "totalUsd": 0.0,
+    "totalPln": 0.0,
+    "pctToBreakEven": 21.28,
+    "alertLevel": "yellow",
+    "alertCount": 1
   }
 }

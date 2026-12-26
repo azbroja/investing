@@ -24,10 +24,13 @@ import io
 import json
 import os
 import re
+import smtplib
 import sys
+import time
+from email.message import EmailMessage
 from statistics import median
 from dataclasses import dataclass
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -40,7 +43,20 @@ DATA = ROOT / "data"
 CFG_PATH = DATA / "config.json"
 SUB_PATH = DATA / "subscription.json"
 STATE_PATH = DATA / "last_run.json"
+STATUS_PATH = DATA / "status.json"
 MICRO_PATH = DATA / "market_micro.json"
+
+YAHOO_CHART_HOSTS = (
+    "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}",
+    "https://query2.finance.yahoo.com/v8/finance/chart/{symbol}",
+)
+YAHOO_USER_AGENT = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36"
+NBP_USD_URL = "https://api.nbp.pl/api/exchangerates/rates/a/usd/?format=json"
+ASSET_CLASS_LABELS = {
+    "bonds": "Obligacje",
+    "equities": "Akcje",
+    "gold": "Złoto",
+}
 
 WARSAW = ZoneInfo("Europe/Warsaw")
 TOLERANCE_MINUTES = 30  # GitHub Actions throttluje cron — daj zapas
@@ -422,6 +438,585 @@ def send_push(subscription: dict, payload: dict) -> None:
     finally:
         try: os.unlink(pem_path)
         except OSError: pass
+
+
+def send_email_alert(subject: str, body_text: str) -> list[str]:
+    """Wysyła alert e-mail przez Resend API i/lub SMTP (zależnie od ustawionych sekretów)."""
+    to_raw = os.environ.get("ALERT_EMAIL_TO", "").strip()
+    if not to_raw:
+        log("[email] brak ALERT_EMAIL_TO — pomijam wysyłkę e-mail")
+        return []
+    recipients = [addr.strip() for addr in to_raw.split(",") if addr.strip()]
+    if not recipients:
+        return []
+
+    sent_channels: list[str] = []
+
+    resend_key = os.environ.get("RESEND_API_KEY", "").strip()
+    if resend_key:
+        email_from = os.environ.get("ALERT_EMAIL_FROM", "").strip() or "INVEST Alert <onboarding@resend.dev>"
+        try:
+            r = requests.post(
+                "https://api.resend.com/emails",
+                headers={
+                    "Authorization": f"Bearer {resend_key}",
+                    "Content-Type": "application/json",
+                },
+                json={
+                    "from": email_from,
+                    "to": recipients,
+                    "subject": subject,
+                    "text": body_text,
+                },
+                timeout=20,
+            )
+            r.raise_for_status()
+            log(f"[email] Wysłano przez Resend do {', '.join(recipients)}: {subject}")
+            sent_channels.append("resend")
+        except Exception as e:
+            log(f"[email] Błąd Resend: {e}")
+
+    smtp_host = os.environ.get("SMTP_HOST", "").strip()
+    smtp_user = os.environ.get("SMTP_USER", "").strip()
+    smtp_pass = os.environ.get("SMTP_PASS", "").strip()
+    if smtp_host and smtp_user and smtp_pass and "resend" not in sent_channels:
+        smtp_port = int(os.environ.get("SMTP_PORT", "587").strip() or "587")
+        email_from = os.environ.get("ALERT_EMAIL_FROM", "").strip() or smtp_user
+        try:
+            msg = EmailMessage()
+            msg["Subject"] = subject
+            msg["From"] = email_from
+            msg["To"] = ", ".join(recipients)
+            msg.set_content(body_text)
+
+            if smtp_port == 465:
+                with smtplib.SMTP_SSL(smtp_host, smtp_port, timeout=20) as server:
+                    server.login(smtp_user, smtp_pass)
+                    server.send_message(msg)
+            else:
+                with smtplib.SMTP(smtp_host, smtp_port, timeout=20) as server:
+                    server.starttls()
+                    server.login(smtp_user, smtp_pass)
+                    server.send_message(msg)
+            log(f"[email] Wysłano przez SMTP ({smtp_host}:{smtp_port}) do {', '.join(recipients)}: {subject}")
+            sent_channels.append("smtp")
+        except Exception as e:
+            log(f"[email] Błąd SMTP: {e}")
+
+    if not resend_key and not (smtp_host and smtp_user and smtp_pass):
+        log("[email] brak RESEND_API_KEY ani konfiguracji SMTP — pomijam wysyłkę e-mail")
+
+    return sent_channels
+
+
+def fetch_yahoo_chart(symbol: str, range_: str = "6mo", interval: str = "1d") -> dict:
+    last_err: Exception | None = None
+    data = None
+    attempts = [
+        (YAHOO_CHART_HOSTS[0], 0.0),
+        (YAHOO_CHART_HOSTS[1], 0.8),
+        (YAHOO_CHART_HOSTS[0], 2.0),
+        (YAHOO_CHART_HOSTS[1], 3.0),
+    ]
+    for host_tpl, wait_s in attempts:
+        if wait_s > 0:
+            time.sleep(wait_s)
+        url = host_tpl.format(symbol=symbol)
+        log(f"GET {url}?range={range_}&interval={interval}")
+        try:
+            r = requests.get(
+                url,
+                params={"range": range_, "interval": interval},
+                timeout=20,
+                headers={"User-Agent": YAHOO_USER_AGENT, "Accept": "application/json"},
+            )
+            if r.status_code in (429, 500, 502, 503, 504):
+                last_err = RuntimeError(f"HTTP {r.status_code} for {url}")
+                log(f"[yahoo] {last_err} — ponawiam...")
+                continue
+            r.raise_for_status()
+            data = r.json()
+            break
+        except Exception as e:
+            last_err = e
+            log(f"[yahoo] błąd {url}: {e}")
+
+    if data is None:
+        raise RuntimeError(f"Nie udało się pobrać {symbol} z Yahoo Finance: {last_err}")
+
+    results = (data.get("chart") or {}).get("result") or []
+    if not results:
+        raise RuntimeError(f"Yahoo Finance zwrócił pusty wynik dla {symbol}")
+    res = results[0]
+    meta = res.get("meta") or {}
+    price = meta.get("regularMarketPrice")
+    if price is None:
+        raise RuntimeError(f"Yahoo Finance nie zwrócił regularMarketPrice dla {symbol}")
+    price = float(price)
+
+    timestamps = res.get("timestamp") or []
+    quote_block = ((res.get("indicators") or {}).get("quote") or [{}])[0]
+    highs = quote_block.get("high") or []
+    closes = quote_block.get("close") or []
+
+    peak = price
+    peak_date = None
+    for idx, ts_val in enumerate(timestamps):
+        h = highs[idx] if idx < len(highs) else None
+        c = closes[idx] if idx < len(closes) else None
+        candidate = h if (h is not None and h > 0) else (c if (c is not None and c > 0) else None)
+        if candidate is not None and float(candidate) > peak:
+            peak = float(candidate)
+            if ts_val is not None:
+                peak_date = datetime.fromtimestamp(int(ts_val), tz=WARSAW).date().isoformat()
+
+    market_ts = meta.get("regularMarketTime")
+    market_at = (
+        datetime.fromtimestamp(int(market_ts), tz=WARSAW).isoformat()
+        if market_ts
+        else None
+    )
+    if peak_date is None and market_at:
+        peak_date = market_at[:10]
+
+    return {
+        "symbol": symbol,
+        "price": price,
+        "currency": meta.get("currency") or "",
+        "exchange": meta.get("exchangeName") or "",
+        "marketAt": market_at,
+        "peak": peak,
+        "peakDate": peak_date,
+        "range": range_,
+        "source": "yahoo",
+    }
+
+
+def fetch_nbp_usd_pln() -> dict:
+    log(f"GET {NBP_USD_URL}")
+    r = requests.get(NBP_USD_URL, timeout=15, headers={"User-Agent": USER_AGENT})
+    r.raise_for_status()
+    rate = r.json()["rates"][0]
+    mid = float(rate["mid"])
+    eff_date = rate.get("effectiveDate")
+    return {
+        "symbol": "USDPLN",
+        "price": mid,
+        "currency": "PLN",
+        "exchange": "NBP",
+        "marketAt": f"{eff_date}T12:00:00+01:00" if eff_date else None,
+        "peak": mid,
+        "peakDate": eff_date,
+        "range": "spot",
+        "source": "nbp",
+    }
+
+
+def fetch_fx_rate(symbol: str = "USDPLN=X") -> dict:
+    try:
+        return fetch_yahoo_chart(symbol, range_="6mo", interval="1d")
+    except Exception as e:
+        log(f"[portfolio] Yahoo FX ({symbol}) nie powiódł się: {e}")
+        if "USDPLN" in symbol.upper():
+            return fetch_nbp_usd_pln()
+        raise
+
+
+def convert_price_to_usd(price: float, quote_currency: str, gbp_usd: float | None) -> tuple[float, str | None]:
+    cur = (quote_currency or "USD").strip()
+    if cur == "USD":
+        return price, None
+    if cur in ("GBp", "GBX"):
+        if gbp_usd is None:
+            raise RuntimeError("Brak kursu GBP/USD do przeliczenia ceny z GBp na USD")
+        return (price / 100.0) * gbp_usd, "GBp→USD"
+    if cur == "GBP":
+        if gbp_usd is None:
+            raise RuntimeError("Brak kursu GBP/USD do przeliczenia ceny z GBP na USD")
+        return price * gbp_usd, "GBP→USD"
+    raise RuntimeError(f"Nieobsługiwana waluta kwotowania: {quote_currency}")
+
+
+def evaluate_portfolio_alerts(
+    fx_rate: float,
+    fx_cfg: dict,
+    positions_out: list[dict],
+    allocation_out: dict,
+    total_usd: float,
+    thresholds: dict,
+) -> list[dict]:
+    alerts: list[dict] = []
+    alert_high = fx_cfg.get("alertHigh")
+    alert_low = fx_cfg.get("alertLow")
+    dd_warn = float(thresholds.get("etfDrawdownPct", 8.0))
+    dd_red = float(thresholds.get("etfDrawdownRedPct", max(dd_warn + 2.0, 10.0)))
+    drift_warn = float(thresholds.get("allocationDriftPp", 5.0))
+    drift_red = float(thresholds.get("allocationDriftRedPp", max(drift_warn + 2.0, 7.0)))
+
+    if alert_high is not None and fx_rate >= float(alert_high):
+        alerts.append({
+            "id": "fx_high",
+            "type": "fx",
+            "severity": "red",
+            "title": f"USD/PLN ≥ {float(alert_high):.2f}",
+            "message": f"USD/PLN osiągnął {fx_rate:.4f} PLN (próg górny: {float(alert_high):.2f} PLN) — sprawdź realizację lub rebalans.",
+        })
+    if alert_low is not None and fx_rate <= float(alert_low):
+        alerts.append({
+            "id": "fx_low",
+            "type": "fx",
+            "severity": "red",
+            "title": f"USD/PLN ≤ {float(alert_low):.2f}",
+            "message": f"USD/PLN spadł do {fx_rate:.4f} PLN (próg dolny: {float(alert_low):.2f} PLN).",
+        })
+
+    for pos in positions_out:
+        dd = pos.get("drawdownPct")
+        if dd is None:
+            continue
+        pos_dd_warn = float(pos["drawdownWarnPct"]) if pos.get("drawdownWarnPct") is not None else dd_warn
+        pos_dd_red = float(pos["drawdownRedPct"]) if pos.get("drawdownRedPct") is not None else dd_red
+        if dd <= -pos_dd_warn:
+            sym = pos["symbol"]
+            sev = "red" if dd <= -pos_dd_red else "yellow"
+            peak_str = f"{pos['peakNative']:.2f} {pos['quoteCurrency']}" if pos.get("peakNative") is not None else "—"
+            alerts.append({
+                "id": f"etf_drawdown_{pos['id']}",
+                "type": "drawdown",
+                "severity": sev,
+                "symbol": sym,
+                "title": f"{sym} {dd:.1f}% od szczytu",
+                "message": f"{sym} spadł o {abs(dd):.2f}% od lokalnego szczytu ({peak_str} z {pos.get('peakDate') or '?'}). Próg: -{pos_dd_warn:.1f}%.",
+            })
+
+    if total_usd > 0:
+        for cls_key, info in allocation_out.items():
+            drift = info.get("driftPp")
+            if drift is None:
+                continue
+            if abs(drift) > drift_warn:
+                sev = "red" if abs(drift) >= drift_red else "yellow"
+                label = info.get("label") or cls_key
+                direction = "powyżej" if drift > 0 else "poniżej"
+                alerts.append({
+                    "id": f"alloc_drift_{cls_key}",
+                    "type": "allocation",
+                    "severity": sev,
+                    "assetClass": cls_key,
+                    "title": f"Alokacja {label}: {drift:+.1f} pp",
+                    "message": f"{label}: {info['actualPct']:.1f}% vs cel {info['targetPct']:.1f}% ({abs(drift):.1f} pp {direction} celu, próg: {drift_warn:.1f} pp).",
+                })
+
+    return alerts
+
+
+def should_send_alert(
+    alert: dict,
+    prev_active_ids: set[str],
+    alert_history: dict[str, str],
+    now: datetime,
+    cooldown_hours: float,
+) -> bool:
+    aid = alert["id"]
+    if aid not in prev_active_ids:
+        return True
+    last_sent = alert_history.get(aid)
+    if not last_sent:
+        return True
+    try:
+        last_dt = datetime.fromisoformat(last_sent)
+        if last_dt.tzinfo is None:
+            last_dt = last_dt.replace(tzinfo=WARSAW)
+        return (now - last_dt) >= timedelta(hours=cooldown_hours)
+    except ValueError:
+        return True
+
+
+def build_portfolio_alert_body(snapshot: dict, alerts: list[dict], is_test: bool = False) -> tuple[str, str]:
+    fx = snapshot["fx"]
+    totals = snapshot["totals"]
+    be = snapshot["breakEven"]
+
+    if is_test and not alerts:
+        subject = f"INVEST Portfel (TEST) · USD/PLN {fx['rate']:.2f}"
+    elif len(alerts) == 1:
+        subject = f"INVEST Alert: {alerts[0]['title']}"
+    else:
+        subject = f"INVEST Alert: {len(alerts)} warunki ({snapshot['alertLevel'].upper()})"
+
+    lines: list[str] = []
+    if alerts:
+        lines.append("AKTYWNE ALERTY:")
+        for a in alerts:
+            marker = "🔴" if a["severity"] == "red" else "🟡"
+            lines.append(f"{marker} {a['title']} — {a['message']}")
+        lines.append("")
+    else:
+        lines.append("🟢 Brak aktywnych alertów — wszystkie warunki w widełkach.")
+        lines.append("")
+
+    lines.append(f"Wartość portfela: {totals['usd']:,.2f} USD / {totals['pln']:,.2f} PLN".replace(",", " "))
+    lines.append(
+        f"USD/PLN: {fx['rate']:.4f} PLN | Próg break-even: {be['rate']:.2f} PLN "
+        f"(brakuje {be['pctToBreakEven']:+.2f}% / {be['gapPln']:+.4f} PLN)"
+    )
+    if totals["usd"] == 0:
+        lines.append("Uwaga: ustaw liczbę jednostek (shares) w data/config.json, aby wyliczać wartość portfela i alokację.")
+    lines.append("")
+    lines.append("Pozycje:")
+    for pos in snapshot["positions"]:
+        dd_str = f"{pos['drawdownPct']:+.2f}%" if pos.get("drawdownPct") is not None else "—"
+        conv_note = f" ({pos['currencyConversion']})" if pos.get("currencyConversion") else ""
+        lines.append(
+            f"- {pos['symbol']}: {pos['priceUsd']:.2f} USD{conv_note} | "
+            f"od szczytu: {dd_str} | {pos['shares']} szt. = {pos['valueUsd']:.2f} USD"
+        )
+    lines.append("")
+    lines.append(f"Stan z: {snapshot['updatedAt']}")
+    return subject, "\n".join(lines)
+
+
+def process_portfolio(
+    cfg: dict,
+    now: datetime,
+    state: dict,
+    subscription: dict | None,
+    test_push: bool,
+    dry_run: bool,
+) -> dict | None:
+    p_cfg = cfg.get("portfolio")
+    if not isinstance(p_cfg, dict):
+        return None
+
+    fx_cfg = p_cfg.get("fx") or {}
+    thresholds = p_cfg.get("thresholds") or {}
+    targets = p_cfg.get("targetAllocation") or {"bonds": 40, "equities": 50, "gold": 10}
+    positions_cfg = p_cfg.get("positions") or []
+    peak_range = thresholds.get("peakRange") or "6mo"
+    cooldown_hours = float(thresholds.get("alertCooldownHours", 24))
+    break_even_rate = float(fx_cfg.get("breakEven", 5.0))
+
+    fx_symbol = fx_cfg.get("symbol") or "USDPLN=X"
+    fx_data = fetch_fx_rate(fx_symbol)
+    usdpln = float(fx_data["price"])
+    log(f"[portfolio] USD/PLN = {usdpln:.4f} ({fx_data['source']})")
+
+    gbp_usd: float | None = None
+    positions_raw: list[tuple[dict, dict]] = []
+    errors: list[str] = []
+
+    for pos in positions_cfg:
+        sym = (pos.get("yahooSymbol") or pos.get("symbol") or "").strip()
+        if not sym:
+            continue
+        time.sleep(0.4)
+        try:
+            chart = fetch_yahoo_chart(sym, range_=peak_range, interval="1d")
+            positions_raw.append((pos, chart))
+            if chart["currency"] in ("GBp", "GBX", "GBP") and gbp_usd is None:
+                try:
+                    gbp_chart = fetch_yahoo_chart("GBPUSD=X", range_="5d", interval="1d")
+                    gbp_usd = float(gbp_chart["price"])
+                    log(f"[portfolio] GBP/USD = {gbp_usd:.4f} (do przeliczenia {sym})")
+                except Exception as e_fx:
+                    log(f"[portfolio] Błąd pobierania GBPUSD=X: {e_fx}")
+                    errors.append(f"GBPUSD=X: {e_fx}")
+        except Exception as e:
+            log(f"[portfolio] Błąd pobierania {sym}: {e}")
+            errors.append(f"{sym}: {e}")
+
+    positions_out: list[dict] = []
+    class_totals_usd: dict[str, float] = {k: 0.0 for k in targets}
+    total_usd = 0.0
+
+    for pos, chart in positions_raw:
+        pid = pos.get("id") or pos["symbol"].lower()
+        shares = float(pos.get("shares") or 0)
+        asset_class = pos.get("assetClass") or "equities"
+        native_price = float(chart["price"])
+        quote_cur = chart["currency"] or "USD"
+        try:
+            price_usd, conv_note = convert_price_to_usd(native_price, quote_cur, gbp_usd)
+        except Exception as e:
+            log(f"[portfolio] Błąd przeliczenia {pos['symbol']}: {e}")
+            errors.append(f"{pos['symbol']} conversion: {e}")
+            continue
+
+        peak_native = float(chart["peak"]) if chart.get("peak") else native_price
+        drawdown_pct = ((native_price / peak_native) - 1.0) * 100.0 if peak_native > 0 else 0.0
+        value_usd = shares * price_usd
+        value_pln = value_usd * usdpln
+
+        total_usd += value_usd
+        class_totals_usd[asset_class] = class_totals_usd.get(asset_class, 0.0) + value_usd
+
+        positions_out.append({
+            "id": pid,
+            "symbol": pos["symbol"],
+            "name": pos.get("name") or pos["symbol"],
+            "assetClass": asset_class,
+            "shares": shares,
+            "quoteCurrency": quote_cur,
+            "currencyConversion": conv_note,
+            "priceNative": round(native_price, 4),
+            "priceUsd": round(price_usd, 4),
+            "pricePln": round(price_usd * usdpln, 4),
+            "peakNative": round(peak_native, 4),
+            "peakDate": chart.get("peakDate"),
+            "drawdownPct": round(drawdown_pct, 2),
+            "valueUsd": round(value_usd, 2),
+            "valuePln": round(value_pln, 2),
+            "marketAt": chart.get("marketAt"),
+            "drawdownWarnPct": float(pos["drawdownWarnPct"]) if pos.get("drawdownWarnPct") is not None else None,
+            "drawdownRedPct": float(pos["drawdownRedPct"]) if pos.get("drawdownRedPct") is not None else None,
+        })
+
+    for item in positions_out:
+        item["weightPct"] = round((item["valueUsd"] / total_usd) * 100.0, 2) if total_usd > 0 else 0.0
+
+    total_pln = total_usd * usdpln
+    gap_pln = break_even_rate - usdpln
+    pct_to_break_even = ((break_even_rate / usdpln) - 1.0) * 100.0 if usdpln > 0 else 0.0
+    fx_loss_pct = ((usdpln / break_even_rate) - 1.0) * 100.0 if break_even_rate > 0 else 0.0
+    break_even_pln = total_usd * break_even_rate
+    pnl_vs_be_pln = total_pln - break_even_pln
+
+    allocation_out: dict[str, dict] = {}
+    for cls_key, target_pct in targets.items():
+        val_usd = class_totals_usd.get(cls_key, 0.0)
+        actual_pct = (val_usd / total_usd) * 100.0 if total_usd > 0 else None
+        drift_pp = (actual_pct - float(target_pct)) if actual_pct is not None else None
+        allocation_out[cls_key] = {
+            "label": ASSET_CLASS_LABELS.get(cls_key, cls_key),
+            "targetPct": round(float(target_pct), 2),
+            "actualPct": round(actual_pct, 2) if actual_pct is not None else None,
+            "driftPp": round(drift_pp, 2) if drift_pp is not None else None,
+            "valueUsd": round(val_usd, 2),
+            "valuePln": round(val_usd * usdpln, 2),
+        }
+
+    alerts = evaluate_portfolio_alerts(usdpln, fx_cfg, positions_out, allocation_out, total_usd, thresholds)
+    if any(a["severity"] == "red" for a in alerts) or len(alerts) >= 2:
+        alert_level = "red"
+        alert_label = f"Sprawdź warunek ({len(alerts)} alerty)" if len(alerts) != 1 else "Sprawdź warunek (pilny alert)"
+    elif alerts:
+        alert_level = "yellow"
+        alert_label = f"Sprawdź warunek ({alerts[0]['title']})"
+    else:
+        alert_level = "green"
+        alert_label = "Nic nie rób — wszystko w widełkach"
+
+    p_state = state.setdefault("portfolio", {})
+    prev_active_ids = set(p_state.get("activeAlertIds") or [])
+    alert_history = dict(p_state.get("alertHistory") or {})
+
+    alerts_to_send = [
+        a for a in alerts
+        if should_send_alert(a, prev_active_ids, alert_history, now, cooldown_hours)
+    ]
+
+    snapshot = {
+        "updatedAt": now.isoformat(),
+        "name": p_cfg.get("name") or "Portfel USD/LSE",
+        "fx": {
+            "pair": "USD/PLN",
+            "rate": round(usdpln, 4),
+            "source": fx_data["source"],
+            "marketAt": fx_data.get("marketAt"),
+            "gbpUsd": round(gbp_usd, 4) if gbp_usd is not None else None,
+            "alertHigh": fx_cfg.get("alertHigh"),
+            "alertLow": fx_cfg.get("alertLow"),
+        },
+        "breakEven": {
+            "rate": round(break_even_rate, 4),
+            "gapPln": round(gap_pln, 4),
+            "pctToBreakEven": round(pct_to_break_even, 2),
+            "fxLossPct": round(fx_loss_pct, 2),
+            "portfolioPlnAtBreakEven": round(break_even_pln, 2),
+            "pnlVsBreakEvenPln": round(pnl_vs_be_pln, 2),
+        },
+        "totals": {
+            "usd": round(total_usd, 2),
+            "pln": round(total_pln, 2),
+            "hasShares": total_usd > 0,
+        },
+        "thresholds": thresholds,
+        "allocation": allocation_out,
+        "positions": positions_out,
+        "alertLevel": alert_level,
+        "alertLabel": alert_label,
+        "alerts": alerts,
+        "errors": errors,
+    }
+
+    should_notify = bool(alerts_to_send) or test_push
+    delivered: list[str] = []
+    if should_notify and not dry_run:
+        subject, body_text = build_portfolio_alert_body(
+            snapshot,
+            alerts_to_send if alerts_to_send else alerts,
+            is_test=(test_push and not alerts_to_send),
+        )
+        # 1) Web Push
+        if subscription and os.environ.get("VAPID_PRIVATE_KEY", "").strip():
+            push_body = (
+                f"{alert_label}. USD/PLN: {usdpln:.2f} (do {break_even_rate:.2f}: {pct_to_break_even:+.1f}%)."
+                if not alerts_to_send
+                else f"{alerts_to_send[0]['title']} — {alerts_to_send[0]['message']}"
+            )
+            payload = {
+                "title": subject,
+                "body": push_body,
+                "tag": f"portfolio-{alert_level}",
+                "data": {"tab": "portfolio", "alertLevel": alert_level, "usdpln": round(usdpln, 4)},
+            }
+            try:
+                send_push(subscription, payload)
+                log(f"[portfolio] Push wysłany: {subject}")
+                delivered.append("push")
+            except WebPushException as e:
+                log(f"[portfolio] WebPushException: {e}")
+                if hasattr(e, "response") and e.response is not None and e.response.status_code in (404, 410):
+                    log("Subskrypcja wygasła — wyczyść data/subscription.json i włącz powiadomienia w PWA ponownie.")
+        else:
+            log("[portfolio] Push pominięty (brak subskrypcji lub VAPID_PRIVATE_KEY)")
+
+        # 2) E-mail (Resend lub SMTP)
+        email_enabled = (p_cfg.get("email") or {}).get("enabled", True)
+        if email_enabled:
+            delivered.extend(send_email_alert(subject, body_text))
+
+        if delivered and alerts_to_send:
+            for a in alerts_to_send:
+                alert_history[a["id"]] = now.isoformat()
+            p_state["lastAlert"] = {
+                "title": subject,
+                "body": body_text,
+                "level": alert_level,
+                "channels": delivered,
+                "alertIds": [a["id"] for a in alerts_to_send],
+                "at": now.isoformat(),
+            }
+    elif should_notify and dry_run:
+        subject, _ = build_portfolio_alert_body(snapshot, alerts_to_send or alerts, is_test=(test_push and not alerts_to_send))
+        log(f"[portfolio] DRY_RUN — nie wysyłam powiadomienia: {subject}")
+
+    p_state["activeAlertIds"] = [a["id"] for a in alerts]
+    p_state["alertHistory"] = alert_history
+    p_state["lastCheck"] = now.isoformat()
+    p_state["fxRate"] = snapshot["fx"]["rate"]
+    p_state["totalUsd"] = snapshot["totals"]["usd"]
+    p_state["totalPln"] = snapshot["totals"]["pln"]
+    p_state["pctToBreakEven"] = snapshot["breakEven"]["pctToBreakEven"]
+    p_state["alertLevel"] = alert_level
+    p_state["alertCount"] = len(alerts)
+
+    save_json(STATUS_PATH, snapshot)
+    log(
+        f"[portfolio] Zapisano status.json | total={total_usd:.2f} USD / {total_pln:.2f} PLN | "
+        f"do {break_even_rate:.2f} PLN: {pct_to_break_even:+.2f}% | level={alert_level} ({len(alerts)} alertów)"
+    )
+    return snapshot
 
 
 def fmt_price(value: float, currency: str) -> str:
@@ -1118,38 +1713,46 @@ def main() -> int:
     backfill = legacy_force or os.environ.get("BACKFILL", "false").lower() == "true"
     test_push = legacy_force or os.environ.get("TEST_PUSH", "false").lower() == "true"
     catch_up_missed_slots = os.environ.get("CATCH_UP_MISSED_SLOTS", "false").lower() == "true"
+    dry_run = os.environ.get("DRY_RUN", "false").lower() == "true"
+    portfolio_only = os.environ.get("PORTFOLIO_ONLY", "false").lower() == "true"
     log(
         f"Warsaw now: {now.isoformat()}  backfill={backfill}  "
-        f"test_push={test_push}  catch_up_missed_slots={catch_up_missed_slots}"
+        f"test_push={test_push}  catch_up_missed_slots={catch_up_missed_slots}  "
+        f"dry_run={dry_run}  portfolio_only={portfolio_only}"
     )
 
     cfg = load_json(CFG_PATH, None)
     if not cfg:
         log("Brak data/config.json — kończę.")
         return 0
-    tickers = normalize_config(cfg)
-    if not tickers:
-        log("Konfig nie zawiera żadnego tickera.")
-        return 0
 
     sub = load_json(SUB_PATH, None)
     if sub and not sub.get("endpoint"):
         sub = None
     if not sub:
-        log("Brak subscription.json — push się nie wyśle, ale historia będzie zapisana.")
+        log("Brak subscription.json — push się nie wyśle, ale historia i ewentualny e-mail będą obsłużone.")
 
     state = load_json(STATE_PATH, {})
     if not isinstance(state, dict):
         state = {}
 
-    for t in tickers:
+    if isinstance(cfg.get("portfolio"), dict):
         try:
-            process_ticker(t, now, backfill, test_push, sub, state, catch_up_missed_slots)
+            process_portfolio(cfg, now, state, sub, test_push, dry_run)
         except Exception as e:
-            log(f"[{t.get('id', '?')}] BŁĄD: {e}")
+            log(f"[portfolio] BŁĄD: {e}")
+
+    if not portfolio_only:
+        tickers = normalize_config(cfg)
+        for t in tickers:
+            try:
+                process_ticker(t, now, backfill, test_push if not cfg.get("portfolio") else False, sub, state, catch_up_missed_slots)
+            except Exception as e:
+                log(f"[{t.get('id', '?')}] BŁĄD: {e}")
 
     save_json(STATE_PATH, state)
-    refresh_market_micro(now)
+    if not portfolio_only:
+        refresh_market_micro(now)
     return 0
 
 

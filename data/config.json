@@ -32,5 +32,66 @@
     }
   ],
   "timezone": "Europe/Warsaw",
-  "updatedAt": "2026-11-11T07:13:56.696Z"
+  "portfolio": {
+    "name": "Portfel USD/LSE",
+    "fx": {
+      "symbol": "USDPLN=X",
+      "breakEven": 5.0,
+      "alertHigh": 4.4,
+      "alertLow": 3.9
+    },
+    "thresholds": {
+      "etfDrawdownPct": 8.0,
+      "etfDrawdownRedPct": 10.0,
+      "allocationDriftPp": 5.0,
+      "allocationDriftRedPp": 7.0,
+      "alertCooldownHours": 24,
+      "peakRange": "6mo"
+    },
+    "targetAllocation": {
+      "bonds": 40,
+      "equities": 50,
+      "gold": 10
+    },
+    "positions": [
+      {
+        "id": "ib01",
+        "symbol": "IB01.L",
+        "name": "iShares $ Treasury Bond 0-1yr",
+        "assetClass": "bonds",
+        "shares": 0,
+        "currency": "USD"
+      },
+      {
+        "id": "iwda",
+        "symbol": "IWDA.L",
+        "name": "iShares Core MSCI World",
+        "assetClass": "equities",
+        "shares": 0,
+        "currency": "USD"
+      },
+      {
+        "id": "cspx",
+        "symbol": "CSPX.L",
+        "name": "iShares Core S&P 500",
+        "assetClass": "equities",
+        "shares": 0,
+        "currency": "USD"
+      },
+      {
+        "id": "sgln",
+        "symbol": "SGLN.L",
+        "name": "iShares Physical Gold ETC",
+        "assetClass": "gold",
+        "shares": 0,
+        "currency": "USD",
+        "drawdownWarnPct": 15.0,
+        "drawdownRedPct": 20.0
+      }
+    ],
+    "email": {
+      "enabled": true
+    }
+  },
+  "updatedAt": "2026-12-26T10:00:00Z"
 }

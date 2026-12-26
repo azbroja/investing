@@ -5,13 +5,12 @@ on:
   repository_dispatch:
     types: [refresh]
   schedule:
-    # GitHub Actions potrafi pomijać scheduled runy na free planie.
-    # Zamiast wąskich okien odpalamy checker co 5 minut przez całą sesję dzienną,
-    # a skrypt sam pilnuje slotów i deduplikacji.
-    - cron: '*/5 7-16 * * *'
+    # Co 4 godziny w dni robocze (UTC: 06, 10, 14, 18 = 07/11/15/19 CET / 08/12/16/20 CEST)
+    # Obejmuje otwarcie, środek sesji i zamknięcie LSE oraz kurs USD/PLN.
+    - cron: '0 6,10,14,18 * * 1-5'
 
 permissions:
-  contents: write   # workflow commituje data/last_run.json (dedupe)
+  contents: write   # workflow commituje data/status.json i data/last_run.json
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
@@ -43,22 +42,29 @@ jobs:
           VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
           VAPID_PUBLIC_KEY:  ${{ secrets.VAPID_PUBLIC_KEY }}
           VAPID_SUBJECT:     ${{ secrets.VAPID_SUBJECT }}
+          RESEND_API_KEY:    ${{ secrets.RESEND_API_KEY }}
+          SMTP_HOST:         ${{ secrets.SMTP_HOST }}
+          SMTP_PORT:         ${{ secrets.SMTP_PORT }}
+          SMTP_USER:         ${{ secrets.SMTP_USER }}
+          SMTP_PASS:         ${{ secrets.SMTP_PASS }}
+          ALERT_EMAIL_TO:    ${{ secrets.ALERT_EMAIL_TO }}
+          ALERT_EMAIL_FROM:  ${{ secrets.ALERT_EMAIL_FROM }}
           # Schedule też nadrabia ostatni brakujący slot z bieżącego dnia,
           # jeśli GitHub opóźni albo pominie któryś tick crona.
           CATCH_UP_MISSED_SLOTS: ${{ github.event_name == 'schedule' && 'true' || 'false' }}
           # BACKFILL: oba ręczne triggery (workflow_dispatch i repository_dispatch refresh)
           # zaadresują ostatni minięty slot, jeśli akurat nie jesteśmy w slot window.
           BACKFILL: ${{ (github.event_name == 'workflow_dispatch' || github.event_name == 'repository_dispatch') && 'true' || 'false' }}
-          # TEST_PUSH: tylko workflow_dispatch (testowe push) — refresh z PWA NIE wysyła testowych.
+          # TEST_PUSH: tylko workflow_dispatch (testowe powiadomienie push + email)
           TEST_PUSH: ${{ github.event_name == 'workflow_dispatch' && 'true' || 'false' }}
         run: python scripts/check_price.py
 
       - name: Commit state if changed
         run: |
-          if [[ -n "$(git status --porcelain data/last_run.json data/market_micro.json)" ]]; then
+          if [[ -n "$(git status --porcelain data/status.json data/last_run.json data/market_micro.json)" ]]; then
             git config user.name  "oml-bot"
             git config user.email "oml-bot@users.noreply.github.com"
-            git add data/last_run.json data/market_micro.json
+            git add data/status.json data/last_run.json data/market_micro.json
             git commit -m "chore: update market data"
             git pull --rebase origin main
             git push

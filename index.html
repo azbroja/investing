@@ -259,6 +259,92 @@
   @media (max-width: 420px) {
     .micro-kpi { grid-template-columns: 1fr; }
   }
+  /* --- Portfolio cockpit --- */
+  .cockpit-status {
+    border-radius: 14px;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    margin: 12px 0;
+  }
+  .cockpit-status.green { background: rgba(52,211,153,0.12); border-color: rgba(52,211,153,0.4); }
+  .cockpit-status.yellow { background: rgba(245,158,11,0.14); border-color: rgba(245,158,11,0.45); }
+  .cockpit-status.red { background: rgba(239,68,68,0.15); border-color: rgba(239,68,68,0.5); }
+  .cockpit-status-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .cockpit-status-title {
+    font-size: 16px; font-weight: 700; letter-spacing: -0.01em;
+  }
+  .cockpit-status.green .cockpit-status-title { color: var(--ok); }
+  .cockpit-status.yellow .cockpit-status-title { color: var(--warn); }
+  .cockpit-status.red .cockpit-status-title { color: #fca5a5; }
+  .cockpit-alert-list { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+  .cockpit-alert-item {
+    font-size: 13px; padding: 8px 10px; border-radius: 10px;
+    background: rgba(11,16,32,0.38); border: 1px solid rgba(255,255,255,0.08);
+  }
+  .cockpit-alert-item strong { display: block; margin-bottom: 2px; }
+  .kpi-grid { display: grid; gap: 10px; }
+  .kpi-box {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 14px;
+  }
+  .kpi-label {
+    font-size: 11px; color: var(--muted);
+    text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .kpi-main {
+    font-size: 26px; font-weight: 800; letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums; line-height: 1.15;
+  }
+  .kpi-sub { font-size: 13px; color: var(--muted); margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .kpi-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .kpi-ok { color: var(--ok); }
+  .kpi-warn { color: var(--warn); }
+  .kpi-err { color: #fca5a5; }
+  .alloc-row { padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .alloc-row:last-child { border-bottom: 0; padding-bottom: 2px; }
+  .alloc-head {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+    font-size: 14px; margin-bottom: 6px;
+  }
+  .alloc-bar {
+    position: relative; height: 8px; border-radius: 999px;
+    background: var(--panel-2); overflow: visible;
+  }
+  .alloc-fill { height: 100%; border-radius: 999px; background: var(--accent); transition: width 0.25s ease; }
+  .alloc-fill.warn { background: var(--warn); }
+  .alloc-fill.err { background: var(--err); }
+  .alloc-target {
+    position: absolute; top: -3px; bottom: -3px; width: 2px;
+    background: #fff; opacity: 0.85; border-radius: 2px;
+  }
+  .etf-row {
+    padding: 11px 0; border-bottom: 1px solid var(--border);
+    display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: start;
+  }
+  .etf-row:last-child { border-bottom: 0; padding-bottom: 2px; }
+  .etf-sym { font-size: 15px; font-weight: 700; }
+  .etf-name { font-size: 11px; color: var(--muted); }
+  .etf-val { text-align: right; font-variant-numeric: tabular-nums; }
+  .etf-price { font-size: 16px; font-weight: 700; }
+  .etf-badge {
+    display: inline-block; font-size: 11px; font-weight: 600;
+    padding: 1px 7px; border-radius: 999px; margin-top: 3px;
+    background: rgba(136,146,176,0.16); color: var(--muted);
+  }
+  .etf-badge.warn { background: rgba(245,158,11,0.18); color: var(--warn); }
+  .etf-badge.err { background: rgba(239,68,68,0.18); color: #fca5a5; }
+  .edit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; }
+  .edit-grid label { margin: 6px 0 3px; font-size: 12px; }
+  .edit-grid input { padding: 8px 10px; font-size: 15px; }
+  @media (max-width: 400px) {
+    .kpi-row-2 { grid-template-columns: 1fr; }
+    .kpi-main { font-size: 23px; }
+  }
 </style>
 </head>
 <body>
@@ -279,7 +365,104 @@
 
 <div id="tabs" class="tabs"></div>
 
-<div class="card">
+<div id="portfolioView" class="hidden">
+  <div id="pfStatusBanner" class="cockpit-status green">
+    <div class="cockpit-status-head">
+      <div>
+        <div id="pfStatusTitle" class="cockpit-status-title">Ładuję status portfela…</div>
+        <div id="pfStatusMeta" class="hint" style="margin-top:2px">—</div>
+      </div>
+      <button id="refreshPortfolio" class="icon-btn" aria-label="Odśwież widok" title="Odśwież widok" style="width:34px;height:34px;border-radius:9px;margin-top:0">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px">
+          <polyline points="23 4 23 10 17 10"/>
+          <polyline points="1 20 1 14 7 14"/>
+          <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+        </svg>
+      </button>
+    </div>
+    <ul id="pfAlertList" class="cockpit-alert-list hidden"></ul>
+  </div>
+
+  <div class="card">
+    <h2>Kokpit portfela</h2>
+    <div class="kpi-grid">
+      <div class="kpi-box">
+        <div class="kpi-label">Wartość portfela</div>
+        <div id="pfTotalPln" class="kpi-main">—</div>
+        <div id="pfTotalUsd" class="kpi-sub">—</div>
+      </div>
+      <div class="kpi-row-2">
+        <div class="kpi-box">
+          <div id="pfBeLabel" class="kpi-label">Do 5,00 zł / USD</div>
+          <div id="pfBePct" class="kpi-main" style="font-size:22px">—</div>
+          <div id="pfFxLine" class="kpi-sub">—</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Status alertów</div>
+          <div id="pfAlertShort" class="kpi-main" style="font-size:22px">—</div>
+          <div id="pfAlertCount" class="kpi-sub">—</div>
+        </div>
+      </div>
+    </div>
+    <button id="pfFetchNow" class="secondary" style="margin-top:12px">Odśwież status (GitHub Actions)</button>
+    <div id="pfFetchStatus" class="status warn" style="display:none"></div>
+  </div>
+
+  <div class="card">
+    <h2>Alokacja klas aktywów</h2>
+    <div id="pfAllocation">
+      <div class="hint" style="text-align:center;padding:8px 0">Brak danych.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Pozycje ETF (LSE)</h2>
+    <div id="pfPositions">
+      <div class="hint" style="text-align:center;padding:8px 0">Brak danych.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <details id="pfEditDetails">
+      <summary style="font-weight:600;color:var(--text)">Edytuj jednostki (shares) i progi alertów</summary>
+      <div style="margin-top:10px">
+        <div class="hint" style="margin-bottom:6px">Liczba posiadanych jednostek ETF:</div>
+        <div id="pfSharesInputs" class="edit-grid"></div>
+        <div class="hint" style="margin:12px 0 4px">Progi USD/PLN i warunki alertów:</div>
+        <div class="edit-grid">
+          <div>
+            <label for="pfBreakEven">Baza break-even (zł)</label>
+            <input id="pfBreakEven" type="number" step="any" inputmode="decimal" />
+          </div>
+          <div>
+            <label for="pfAlertHigh">Alert USD/PLN ≥</label>
+            <input id="pfAlertHigh" type="number" step="any" inputmode="decimal" />
+          </div>
+          <div>
+            <label for="pfAlertLow">Alert USD/PLN ≤</label>
+            <input id="pfAlertLow" type="number" step="any" inputmode="decimal" />
+          </div>
+          <div>
+            <label for="pfDrawdownPct">Spadek od szczytu (%)</label>
+            <input id="pfDrawdownPct" type="number" step="any" inputmode="decimal" />
+          </div>
+          <div>
+            <label for="pfDriftPp">Odchylenie alokacji (pp)</label>
+            <input id="pfDriftPp" type="number" step="any" inputmode="decimal" />
+          </div>
+          <div>
+            <label for="pfCooldownH">Cooldown alertu (h)</label>
+            <input id="pfCooldownH" type="number" step="1" inputmode="numeric" />
+          </div>
+        </div>
+        <button id="savePortfolioCfg">Zapisz portfel do repo</button>
+        <div id="pfCfgStatus" class="status warn" style="display:none"></div>
+      </div>
+    </details>
+  </div>
+</div>
+
+<div id="tickerCard" class="card">
   <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px">
     <h2 style="margin:0">Ostatnie kursy</h2>
     <button id="refreshHistory" class="icon-btn" aria-label="Odśwież widok" title="Odśwież widok" style="width:32px;height:32px;border-radius:8px">
@@ -300,7 +483,7 @@
   <div id="fetchStatus" class="status warn" style="display:none"></div>
 </div>
 
-<div class="card">
+<div id="thresholdsCard" class="card">
   <h2 id="thresholdsTitle">Progi cenowe</h2>
   <div class="row">
     <div>
@@ -366,7 +549,7 @@
 </div>
 
 <footer>
-  Build: stooq.pl · GitHub Actions · Web Push (VAPID) · iOS 16.4+
+  Yahoo Finance / NBP · GitHub Actions · Web Push (VAPID) · E-mail (Resend/SMTP)
 </footer>
 
 <script>
@@ -521,15 +704,35 @@ async function autoFetchVapid() {
   } catch (_) { return null; }
 }
 
-// ---------- multi-ticker state ----------
+// ---------- multi-ticker + portfolio state ----------
 let CONFIG = null;     // pełny config z serwera
 let STATE  = null;     // last_run.json
+let STATUS = null;     // status.json (portfel)
 let MICRO  = null;     // market_micro.json
-let ACTIVE = null;     // id aktywnego tickera
+let ACTIVE = null;     // 'portfolio' albo id tickera
+
+const PORTFOLIO_TAB_ID = 'portfolio';
+
+function hasPortfolio() {
+  return Boolean(CONFIG && CONFIG.portfolio && Array.isArray(CONFIG.portfolio.positions));
+}
+
+function isPortfolioTab() {
+  return ACTIVE === PORTFOLIO_TAB_ID;
+}
 
 function activeTicker() {
   if (!CONFIG || !Array.isArray(CONFIG.tickers)) return null;
+  if (isPortfolioTab()) return null;
   return CONFIG.tickers.find(t => t.id === ACTIVE) || CONFIG.tickers[0] || null;
+}
+
+function fmtMoney(value, currency, decimals = 2) {
+  if (value == null || isNaN(value)) return '—';
+  return `${new Intl.NumberFormat('pl-PL', {
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals
+  }).format(Number(value))} ${currency}`;
 }
 
 function fmtPrice(value, currency) {
@@ -659,18 +862,34 @@ async function fetchMicro() {
   } catch (_) { return null; }
 }
 
+async function fetchStatus() {
+  try {
+    const r = await fetch(`./data/status.json?t=${Date.now()}`, { cache: 'no-store' });
+    if (!r.ok) return null;
+    return await r.json();
+  } catch (_) { return null; }
+}
+
 function renderTabs() {
   const tabs = $('tabs');
-  if (!CONFIG || !Array.isArray(CONFIG.tickers) || CONFIG.tickers.length === 0) {
+  const items = [];
+  if (hasPortfolio()) {
+    items.push({ id: PORTFOLIO_TAB_ID, label: 'PORTFEL' });
+  }
+  if (CONFIG && Array.isArray(CONFIG.tickers)) {
+    for (const t of CONFIG.tickers) {
+      items.push({ id: t.id, label: (t.id || t.ticker || '?').toUpperCase() });
+    }
+  }
+  if (items.length === 0) {
     tabs.innerHTML = '';
     tabs.classList.add('hidden');
     return;
   }
   tabs.classList.remove('hidden');
-  tabs.innerHTML = CONFIG.tickers.map(t => {
-    const isActive = t.id === ACTIVE;
-    const label = (t.id || t.ticker || '?').toUpperCase();
-    return `<button class="tab${isActive ? ' active' : ''}" data-id="${t.id}">${label}</button>`;
+  tabs.innerHTML = items.map(item => {
+    const isActive = item.id === ACTIVE;
+    return `<button class="tab${isActive ? ' active' : ''}" data-id="${item.id}">${item.label}</button>`;
   }).join('');
   tabs.querySelectorAll('button.tab').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -682,12 +901,195 @@ function renderTabs() {
 }
 
 function renderHeader() {
+  if (isPortfolioTab()) {
+    const fx = STATUS && STATUS.fx;
+    const fxStr = fx ? `USD/PLN ${Number(fx.rate).toFixed(4)}` : 'LSE (USD) · USD/PLN';
+    $('headerSub').textContent = `Portfel ETF · ${fxStr} · co 4 h w dni robocze`;
+    return;
+  }
   const t = activeTicker();
   if (!t) { $('headerSub').textContent = 'Europe/Warsaw'; return; }
   const sched = (t.schedule || []).join(' · ');
   const wkd = t.weekdaysOnly ? '' : ' · 24/7';
   const name = t.name || t.id;
   $('headerSub').textContent = `${name} (${(t.ticker||'').toUpperCase()}) · ${sched} · Europe/Warsaw${wkd}`;
+}
+
+function renderPortfolioEditor(force = false) {
+  const details = $('pfEditDetails');
+  if (!force && details && details.open && $('pfSharesInputs').children.length > 0) {
+    return;
+  }
+  const p = CONFIG && CONFIG.portfolio;
+  if (!p) return;
+  const fx = p.fx || {};
+  const th = p.thresholds || {};
+  const sharesBox = $('pfSharesInputs');
+  if (sharesBox) {
+    sharesBox.innerHTML = (p.positions || []).map(pos => `
+      <div>
+        <label for="pfShare_${pos.id}">${pos.symbol} (szt.)</label>
+        <input id="pfShare_${pos.id}" data-pos-id="${pos.id}" type="number" step="any" inputmode="decimal" value="${pos.shares != null ? pos.shares : 0}" />
+      </div>
+    `).join('');
+  }
+  $('pfBreakEven').value = fx.breakEven != null ? fx.breakEven : 5.0;
+  $('pfAlertHigh').value = fx.alertHigh != null ? fx.alertHigh : 4.4;
+  $('pfAlertLow').value = fx.alertLow != null ? fx.alertLow : 3.9;
+  $('pfDrawdownPct').value = th.etfDrawdownPct != null ? th.etfDrawdownPct : 8.0;
+  $('pfDriftPp').value = th.allocationDriftPp != null ? th.allocationDriftPp : 5.0;
+  $('pfCooldownH').value = th.alertCooldownHours != null ? th.alertCooldownHours : 24;
+}
+
+function renderPortfolio() {
+  const view = $('portfolioView');
+  const active = isPortfolioTab();
+  view.classList.toggle('hidden', !active);
+  $('tickerCard').classList.toggle('hidden', active);
+  $('thresholdsCard').classList.toggle('hidden', active);
+  if (active) {
+    $('microCard').classList.add('hidden');
+  }
+  if (!active) return;
+
+  const banner = $('pfStatusBanner');
+  const titleEl = $('pfStatusTitle');
+  const metaEl = $('pfStatusMeta');
+  const alertList = $('pfAlertList');
+
+  if (!STATUS) {
+    banner.className = 'cockpit-status yellow';
+    titleEl.textContent = 'Brak pliku data/status.json';
+    metaEl.textContent = 'Uruchom workflow GitHub Actions lub kliknij „Odśwież status”.';
+    alertList.classList.add('hidden');
+    $('pfTotalPln').textContent = '—';
+    $('pfTotalUsd').textContent = '—';
+    $('pfBePct').textContent = '—';
+    $('pfFxLine').textContent = '—';
+    $('pfAlertShort').textContent = 'BRAK';
+    $('pfAlertCount').textContent = 'oczekuje na pierwszy odczyt';
+    $('pfAllocation').innerHTML = '<div class="hint" style="text-align:center;padding:8px 0">Brak danych.</div>';
+    $('pfPositions').innerHTML = '<div class="hint" style="text-align:center;padding:8px 0">Brak danych.</div>';
+    renderPortfolioEditor();
+    return;
+  }
+
+  const level = STATUS.alertLevel || 'green';
+  const icon = level === 'red' ? '🔴' : (level === 'yellow' ? '🟡' : '🟢');
+  banner.className = `cockpit-status ${level}`;
+  titleEl.textContent = `${icon} ${STATUS.alertLabel || 'Status portfela'}`;
+  metaEl.textContent = `Ostatni odczyt: ${fmtPriceTime(STATUS.updatedAt)}`;
+
+  const alerts = Array.isArray(STATUS.alerts) ? STATUS.alerts : [];
+  if (alerts.length > 0) {
+    alertList.classList.remove('hidden');
+    alertList.innerHTML = alerts.map(a => `
+      <li class="cockpit-alert-item">
+        <strong>${a.severity === 'red' ? '🔴' : '🟡'} ${a.title}</strong>
+        <span>${a.message}</span>
+      </li>
+    `).join('');
+  } else {
+    alertList.classList.add('hidden');
+    alertList.innerHTML = '';
+  }
+
+  const totals = STATUS.totals || {};
+  const be = STATUS.breakEven || {};
+  const fx = STATUS.fx || {};
+
+  if (totals.hasShares) {
+    $('pfTotalPln').textContent = fmtMoney(totals.pln, 'PLN');
+    $('pfTotalUsd').textContent = `${fmtMoney(totals.usd, 'USD')} · vs ${Number(be.rate || 5).toFixed(2)}: ${be.pnlVsBreakEvenPln >= 0 ? '+' : ''}${fmtMoney(be.pnlVsBreakEvenPln, 'PLN')}`;
+  } else {
+    $('pfTotalPln').textContent = '0,00 PLN';
+    $('pfTotalUsd').textContent = 'Uzupełnij jednostki (shares) poniżej w „Edytuj jednostki”.';
+  }
+
+  const beRate = Number(be.rate != null ? be.rate : 5);
+  $('pfBeLabel').textContent = `Do ${beRate.toFixed(2).replace('.', ',')} zł / USD`;
+  const pct = Number(be.pctToBreakEven);
+  const pctEl = $('pfBePct');
+  if (Number.isFinite(pct)) {
+    pctEl.textContent = `${pct > 0 ? '+' : ''}${pct.toFixed(2)}%`;
+    pctEl.className = `kpi-main ${pct <= 0 ? 'kpi-ok' : (pct > 15 ? 'kpi-err' : 'kpi-warn')}`;
+    pctEl.style.fontSize = '22px';
+  } else {
+    pctEl.textContent = '—';
+  }
+  $('pfFxLine').textContent = `USD/PLN: ${Number(fx.rate || 0).toFixed(4)} · luka ${Number(be.gapPln || 0) >= 0 ? '+' : ''}${Number(be.gapPln || 0).toFixed(2)} zł`;
+
+  const shortEl = $('pfAlertShort');
+  shortEl.textContent = level === 'green' ? 'OK' : (level === 'yellow' ? 'UWAGA' : 'ALERT');
+  shortEl.className = `kpi-main ${level === 'green' ? 'kpi-ok' : (level === 'yellow' ? 'kpi-warn' : 'kpi-err')}`;
+  shortEl.style.fontSize = '22px';
+  $('pfAlertCount').textContent = alerts.length === 0 ? 'nic nie rób' : `${alerts.length} ${alerts.length === 1 ? 'warunek aktywny' : 'warunki aktywne'}`;
+
+  // Alokacja
+  const alloc = STATUS.allocation || {};
+  const driftWarn = Number((STATUS.thresholds && STATUS.thresholds.allocationDriftPp) || 5);
+  const driftRed = Number((STATUS.thresholds && STATUS.thresholds.allocationDriftRedPp) || 7);
+  const allocEntries = Object.entries(alloc);
+  if (allocEntries.length === 0) {
+    $('pfAllocation').innerHTML = '<div class="hint">Brak danych alokacji.</div>';
+  } else {
+    $('pfAllocation').innerHTML = allocEntries.map(([, info]) => {
+      const actual = info.actualPct;
+      const target = Number(info.targetPct || 0);
+      const drift = info.driftPp;
+      const absDrift = drift != null ? Math.abs(drift) : 0;
+      const cls = drift == null ? '' : (absDrift >= driftRed ? 'err' : (absDrift > driftWarn ? 'warn' : ''));
+      const width = actual != null ? Math.min(100, Math.max(0, actual)) : 0;
+      const driftText = drift != null ? `${drift > 0 ? '+' : ''}${drift.toFixed(1)} pp` : '—';
+      const rightClass = cls === 'err' ? 'kpi-err' : (cls === 'warn' ? 'kpi-warn' : '');
+      return `
+        <div class="alloc-row">
+          <div class="alloc-head">
+            <span><strong>${info.label}</strong> <span class="hint">cel ${target.toFixed(0)}%</span></span>
+            <span class="${rightClass}" style="font-variant-numeric:tabular-nums"><strong>${actual != null ? actual.toFixed(1) + '%' : '—'}</strong> (${driftText})</span>
+          </div>
+          <div class="alloc-bar">
+            <div class="alloc-fill ${cls}" style="width:${width.toFixed(1)}%"></div>
+            <div class="alloc-target" style="left:${Math.min(100, Math.max(0, target)).toFixed(1)}%"></div>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  // Pozycje ETF
+  const positions = Array.isArray(STATUS.positions) ? STATUS.positions : [];
+  const ddWarn = Number((STATUS.thresholds && STATUS.thresholds.etfDrawdownPct) || 8);
+  const ddRed = Number((STATUS.thresholds && STATUS.thresholds.etfDrawdownRedPct) || 10);
+  if (positions.length === 0) {
+    $('pfPositions').innerHTML = '<div class="hint">Brak pozycji ETF.</div>';
+  } else {
+    $('pfPositions').innerHTML = positions.map(pos => {
+      const dd = Number(pos.drawdownPct);
+      const posDdWarn = pos.drawdownWarnPct != null ? Number(pos.drawdownWarnPct) : ddWarn;
+      const posDdRed = pos.drawdownRedPct != null ? Number(pos.drawdownRedPct) : ddRed;
+      const badgeCls = dd <= -posDdRed ? 'err' : (dd <= -posDdWarn ? 'warn' : '');
+      const convNote = pos.currencyConversion ? ` · ${pos.currencyConversion}` : '';
+      const valLine = pos.shares > 0
+        ? `${fmtMoney(pos.valueUsd, 'USD')} (${fmtMoney(pos.valuePln, 'PLN')})`
+        : `${pos.shares} szt.`;
+      const thNote = pos.drawdownWarnPct != null ? ` · próg -${posDdWarn}%/-${posDdRed}%` : '';
+      return `
+        <div class="etf-row">
+          <div>
+            <div class="etf-sym">${pos.symbol}</div>
+            <div class="etf-name">${pos.name}${convNote}</div>
+            <div class="etf-name" style="margin-top:2px">${valLine}${pos.weightPct > 0 ? ` · ${pos.weightPct.toFixed(1)}%` : ''}${thNote}</div>
+          </div>
+          <div class="etf-val">
+            <div class="etf-price">${Number(pos.priceUsd).toFixed(2)} USD</div>
+            <span class="etf-badge ${badgeCls}">${Number.isFinite(dd) ? `${dd.toFixed(1)}%` : '—'} od szczytu</span>
+            <div class="etf-name" style="margin-top:2px">max ${Number(pos.peakNative).toFixed(2)} ${pos.quoteCurrency}</div>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  renderPortfolioEditor();
 }
 
 function tickerState(t) {
@@ -1178,22 +1580,29 @@ function buildMicroText() {
 function renderAll() {
   renderTabs();
   renderHeader();
-  renderHistory();
-  renderThresholds();
-  renderMicro();
+  renderPortfolio();
+  if (!isPortfolioTab()) {
+    renderHistory();
+    renderThresholds();
+    renderMicro();
+  }
 }
 
 async function syncRemoteState({ includeConfig = false } = {}) {
-  const [cfg, state, micro] = await Promise.all([
+  const [cfg, state, status, micro] = await Promise.all([
     includeConfig ? fetchConfig() : Promise.resolve(CONFIG),
     fetchState(),
+    fetchStatus(),
     fetchMicro(),
   ]);
   if (cfg) CONFIG = cfg;
   if (state) STATE = state;
+  if (status) STATUS = status;
   if (micro) MICRO = micro;
-  if (!ACTIVE && CONFIG && Array.isArray(CONFIG.tickers) && CONFIG.tickers.length > 0) {
-    ACTIVE = CONFIG.tickers[0].id;
+  if (!ACTIVE) {
+    ACTIVE = hasPortfolio()
+      ? PORTFOLIO_TAB_ID
+      : ((CONFIG && Array.isArray(CONFIG.tickers) && CONFIG.tickers[0]) ? CONFIG.tickers[0].id : null);
   }
   renderAll();
 }
@@ -1230,6 +1639,107 @@ async function pollForFreshState(tickerId, prevIso, maxMs = 180000, intervalMs =
   }
   return null;
 }
+
+async function pollForFreshStatus(prevIso, maxMs = 180000, intervalMs = 5000) {
+  const start = Date.now();
+  while (Date.now() - start < maxMs) {
+    await new Promise(r => setTimeout(r, intervalMs));
+    const fresh = await fetchStatus();
+    if (fresh && fresh.updatedAt && fresh.updatedAt !== prevIso) {
+      return fresh;
+    }
+  }
+  return null;
+}
+
+$('pfFetchNow').addEventListener('click', async () => {
+  try {
+    const { owner, repo } = parseRepo($('repo').value || LS.get('repo'));
+    const pat = sanitizeAscii($('pat').value || LS.get('pat'));
+    validatePat(pat);
+
+    const btn = $('pfFetchNow');
+    btn.disabled = true;
+    setStatus($('pfFetchStatus'), 'Wysyłam żądanie do GitHub Actions…', 'warn');
+    await ghDispatchRefresh(owner, repo, pat);
+
+    const prev = STATUS && STATUS.updatedAt;
+    setStatus($('pfFetchStatus'), 'Workflow startuje (~30 s) i pobiera kursy USD/PLN i LSE. Czekam na świeży status.json…', 'warn');
+
+    const fresh = await pollForFreshStatus(prev);
+    if (fresh) {
+      STATUS = fresh;
+      STATE = await fetchState() || STATE;
+      renderAll();
+      setStatus($('pfFetchStatus'), 'Pobrano świeży status portfela.', 'ok');
+    } else {
+      await syncRemoteState();
+      setStatus($('pfFetchStatus'), 'Workflow odpalony, ale status.json nie zaktualizował się w 3 min.', 'warn');
+    }
+    btn.disabled = false;
+  } catch (e) {
+    setStatus($('pfFetchStatus'), `Błąd: ${e.message}`, 'err');
+    $('pfFetchNow').disabled = false;
+  }
+});
+
+$('refreshPortfolio').addEventListener('click', () => syncRemoteState());
+
+$('savePortfolioCfg').addEventListener('click', async () => {
+  try {
+    const { owner, repo } = parseRepo($('repo').value || LS.get('repo'));
+    const pat = sanitizeAscii($('pat').value || LS.get('pat'));
+    validatePat(pat);
+
+    setStatus($('pfCfgStatus'), 'Pobieram aktualny config…', 'warn');
+    const fresh = await fetchConfig();
+    if (!fresh || !fresh.portfolio || !Array.isArray(fresh.portfolio.positions)) {
+      throw new Error('Brak sekcji portfolio w data/config.json na serwerze.');
+    }
+
+    for (const pos of fresh.portfolio.positions) {
+      const inp = document.getElementById(`pfShare_${pos.id}`);
+      if (!inp) continue;
+      const v = parseFloat(inp.value);
+      if (!isFinite(v) || v < 0) throw new Error(`Nieprawidłowa liczba jednostek dla ${pos.symbol}.`);
+      pos.shares = v;
+    }
+    const be = parseFloat($('pfBreakEven').value);
+    const hi = parseFloat($('pfAlertHigh').value);
+    const lo = parseFloat($('pfAlertLow').value);
+    const dd = parseFloat($('pfDrawdownPct').value);
+    const dr = parseFloat($('pfDriftPp').value);
+    const cd = parseFloat($('pfCooldownH').value);
+    if (![be, hi, lo, dd, dr, cd].every(Number.isFinite)) {
+      throw new Error('Wszystkie progi muszą być liczbami.');
+    }
+    if (lo >= hi) throw new Error('Dolny próg USD/PLN musi być mniejszy od górnego.');
+
+    fresh.portfolio.fx.breakEven = be;
+    fresh.portfolio.fx.alertHigh = hi;
+    fresh.portfolio.fx.alertLow = lo;
+    fresh.portfolio.thresholds.etfDrawdownPct = dd;
+    fresh.portfolio.thresholds.allocationDriftPp = dr;
+    fresh.portfolio.thresholds.alertCooldownHours = cd;
+    fresh.updatedAt = new Date().toISOString();
+
+    setStatus($('pfCfgStatus'), 'Zapisuję portfel do repo…', 'warn');
+    await ghPutFile(
+      owner,
+      repo,
+      'data/config.json',
+      pat,
+      JSON.stringify(fresh, null, 2),
+      'chore: update portfolio config'
+    );
+    CONFIG = fresh;
+    renderPortfolioEditor(true);
+    renderAll();
+    setStatus($('pfCfgStatus'), 'Zapisano! Kliknij „Odśwież status”, aby przeliczyć wartości.', 'ok');
+  } catch (e) {
+    setStatus($('pfCfgStatus'), `Błąd: ${e.message}`, 'err');
+  }
+});
 
 $('fetchNow').addEventListener('click', async () => {
   const t = activeTicker();
@@ -1323,6 +1833,7 @@ $('saveCfg').addEventListener('click', async () => {
       `chore: update ${t.id} thresholds (${lower}/${upper})`);
 
     CONFIG = fresh;
+    renderPortfolioEditor(true);
     renderAll();
     const cur = (t.currency || '').toUpperCase();
     setStatus($('cfgStatus'), `Zapisano: dolny ${lower} ${cur}, górny ${upper} ${cur}.`, 'ok');
@@ -1352,7 +1863,7 @@ $('enablePush').addEventListener('click', async () => {
     await ghPutFile(owner, repo, 'data/subscription.json', pat, JSON.stringify(subscriptionToJson(sub), null, 2), 'chore: update push subscription');
 
     setPill(true);
-    setStatus($('pushStatus'), 'Powiadomienia aktywne. Backend będzie wysyłał alerty 9:30/14:30/17:30.', 'ok');
+    setStatus($('pushStatus'), 'Powiadomienia push aktywne.', 'ok');
   } catch (e) {
     setStatus($('pushStatus'), `Błąd: ${e.message}`, 'err');
   }
@@ -1481,14 +1992,17 @@ window.addEventListener('focus', () => {
   // Pierwsza wizyta (brak PAT) → otwórz ustawienia. Inaczej trzymaj zwinięte.
   setSettingsOpen(!LS.get('pat'));
 
-  // Załaduj multi-ticker config + state, ustaw aktywną zakładkę
+  // Załaduj config + status + state, ustaw aktywną zakładkę (domyślnie PORTFEL)
   await syncRemoteState({ includeConfig: true });
-  if (CONFIG && Array.isArray(CONFIG.tickers) && CONFIG.tickers.length > 0) {
-    const saved = LS.get('activeTicker');
-    ACTIVE = (saved && CONFIG.tickers.some(t => t.id === saved))
-      ? saved
-      : CONFIG.tickers[0].id;
-  }
+  const saved = LS.get('activeTicker');
+  const validSaved =
+    (saved === PORTFOLIO_TAB_ID && hasPortfolio()) ||
+    (saved && CONFIG && Array.isArray(CONFIG.tickers) && CONFIG.tickers.some(t => t.id === saved));
+  ACTIVE = validSaved
+    ? saved
+    : (hasPortfolio()
+      ? PORTFOLIO_TAB_ID
+      : ((CONFIG && Array.isArray(CONFIG.tickers) && CONFIG.tickers[0]) ? CONFIG.tickers[0].id : null));
   renderAll();
   startAutoRefresh();
 

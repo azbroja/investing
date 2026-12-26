@@ -1,0 +1,159 @@
+{
+  "updatedAt": "2026-12-26T10:09:15.658405+01:00",
+  "name": "Portfel USD/LSE",
+  "fx": {
+    "pair": "USD/PLN",
+    "rate": 4.1227,
+    "source": "yahoo",
+    "marketAt": "2026-12-26T05:31:18+01:00",
+    "gbpUsd": 1.2796,
+    "alertHigh": 4.4,
+    "alertLow": 3.9
+  },
+  "breakEven": {
+    "rate": 5.0,
+    "gapPln": 0.8773,
+    "pctToBreakEven": 21.28,
+    "fxLossPct": -17.55,
+    "portfolioPlnAtBreakEven": 0.0,
+    "pnlVsBreakEvenPln": 0.0
+  },
+  "totals": {
+    "usd": 0.0,
+    "pln": 0.0,
+    "hasShares": false
+  },
+  "thresholds": {
+    "etfDrawdownPct": 8.0,
+    "etfDrawdownRedPct": 10.0,
+    "allocationDriftPp": 5.0,
+    "allocationDriftRedPp": 7.0,
+    "alertCooldownHours": 24,
+    "peakRange": "6mo"
+  },
+  "allocation": {
+    "bonds": {
+      "label": "Obligacje",
+      "targetPct": 40.0,
+      "actualPct": null,
+      "driftPp": null,
+      "valueUsd": 0.0,
+      "valuePln": 0.0
+    },
+    "equities": {
+      "label": "Akcje",
+      "targetPct": 50.0,
+      "actualPct": null,
+      "driftPp": null,
+      "valueUsd": 0.0,
+      "valuePln": 0.0
+    },
+    "gold": {
+      "label": "Złoto",
+      "targetPct": 10.0,
+      "actualPct": null,
+      "driftPp": null,
+      "valueUsd": 0.0,
+      "valuePln": 0.0
+    }
+  },
+  "positions": [
+    {
+      "id": "ib01",
+      "symbol": "IB01.L",
+      "name": "iShares $ Treasury Bond 0-1yr",
+      "assetClass": "bonds",
+      "shares": 0.0,
+      "quoteCurrency": "USD",
+      "currencyConversion": null,
+      "priceNative": 123.2,
+      "priceUsd": 123.2,
+      "pricePln": 507.9166,
+      "peakNative": 124.5465,
+      "peakDate": "2026-08-27",
+      "drawdownPct": -1.08,
+      "valueUsd": 0.0,
+      "valuePln": 0.0,
+      "marketAt": "2026-12-24T18:10:23+01:00",
+      "drawdownWarnPct": null,
+      "drawdownRedPct": null,
+      "weightPct": 0.0
+    },
+    {
+      "id": "iwda",
+      "symbol": "IWDA.L",
+      "name": "iShares Core MSCI World",
+      "assetClass": "equities",
+      "shares": 0.0,
+      "quoteCurrency": "USD",
+      "currencyConversion": null,
+      "priceNative": 141.25,
+      "priceUsd": 141.25,
+      "pricePln": 582.3314,
+      "peakNative": 149.83,
+      "peakDate": "2026-08-13",
+      "drawdownPct": -5.73,
+      "valueUsd": 0.0,
+      "valuePln": 0.0,
+      "marketAt": "2026-12-24T14:17:55+01:00",
+      "drawdownWarnPct": null,
+      "drawdownRedPct": null,
+      "weightPct": 0.0
+    },
+    {
+      "id": "cspx",
+      "symbol": "CSPX.L",
+      "name": "iShares Core S&P 500",
+      "assetClass": "equities",
+      "shares": 0.0,
+      "quoteCurrency": "USD",
+      "currencyConversion": null,
+      "priceNative": 799.88,
+      "priceUsd": 799.88,
+      "pricePln": 3297.6653,
+      "peakNative": 848.7704,
+      "peakDate": "2026-10-06",
+      "drawdownPct": -5.76,
+      "valueUsd": 0.0,
+      "valuePln": 0.0,
+      "marketAt": "2026-12-24T18:56:45+01:00",
+      "drawdownWarnPct": null,
+      "drawdownRedPct": null,
+      "weightPct": 0.0
+    },
+    {
+      "id": "sgln",
+      "symbol": "SGLN.L",
+      "name": "iShares Physical Gold ETC",
+      "assetClass": "gold",
+      "shares": 0.0,
+      "quoteCurrency": "GBp",
+      "currencyConversion": "GBp→USD",
+      "priceNative": 5519.0,
+      "priceUsd": 70.6211,
+      "pricePln": 291.1497,
+      "peakNative": 6655.0,
+      "peakDate": "2026-08-24",
+      "drawdownPct": -17.07,
+      "valueUsd": 0.0,
+      "valuePln": 0.0,
+      "marketAt": "2026-12-24T13:35:19+01:00",
+      "drawdownWarnPct": 15.0,
+      "drawdownRedPct": 20.0,
+      "weightPct": 0.0
+    }
+  ],
+  "alertLevel": "yellow",
+  "alertLabel": "Sprawdź warunek (SGLN.L -17.1% od szczytu)",
+  "alerts": [
+    {
+      "id": "etf_drawdown_sgln",
+      "type": "drawdown",
+      "severity": "yellow",
+      "symbol": "SGLN.L",
+      "title": "SGLN.L -17.1% od szczytu",
+      "message": "SGLN.L spadł o 17.07% od lokalnego szczytu (6655.00 GBp z 2026-08-24). Próg: -15.0%."
+    }
+  ],
+  "errors": []
+}
