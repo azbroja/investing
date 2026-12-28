@@ -36,18 +36,18 @@
           "checkedAt": "2026-10-27T11:14:53.291498+01:00"
         },
         "14:30": {
-          "date": "2026-10-26",
-          "time": "14:46:00",
-          "close": 1.54,
-          "open": 1.675,
-          "high": 1.675,
-          "low": 1.51,
-          "checkedAt": "2026-10-26T15:02:06.593031+01:00"
+          "date": "2026-12-28",
+          "time": "16:49:00",
+          "close": 1.255,
+          "open": 1.24,
+          "high": 1.29,
+          "low": 1.23,
+          "checkedAt": "2026-12-28T17:05:18.899963+01:00"
         }
       },
-      "lastKey": "2026-10-27@09:30",
-      "lastCheck": "2026-10-27T11:14:53.291498+01:00",
-      "lastClose": 1.47,
+      "lastKey": "2026-12-28@14:30",
+      "lastCheck": "2026-12-28T17:05:18.899963+01:00",
+      "lastClose": 1.255,
       "lastAlert": {
         "title": "OML ↓ 1.47 PLN",
         "body": "One More Level: spadek poniżej 2.85 PLN. Open 1.58 PLN, dzień: 1.45 PLN–1.58 PLN.",
@@ -55,30 +55,6 @@
         "at": "2026-10-27T11:14:53.291498+01:00"
       },
       "historyPoints": [
-        {
-          "key": "2026-10-21@14:30",
-          "day": "2026-10-21",
-          "slot": "14:30",
-          "checkedAt": "2026-10-21T14:48:31.431366+02:00",
-          "marketDate": "2026-10-21",
-          "marketTime": "14:32:00",
-          "close": 1.8,
-          "open": 1.81,
-          "high": 1.83,
-          "low": 1.71
-        },
-        {
-          "key": "2026-10-21@17:30",
-          "day": "2026-10-21",
-          "slot": "17:30",
-          "checkedAt": "2026-10-21T19:42:04.487543+02:00",
-          "marketDate": "2026-10-21",
-          "marketTime": "17:00:00",
-          "close": 1.715,
-          "open": 1.81,
-          "high": 1.83,
-          "low": 1.71
-        },
         {
           "key": "2026-10-22@14:30",
           "day": "2026-10-22",
@@ -162,6 +138,18 @@
           "open": 1.58,
           "high": 1.58,
           "low": 1.45
+        },
+        {
+          "key": "2026-12-28@14:30",
+          "day": "2026-12-28",
+          "slot": "14:30",
+          "checkedAt": "2026-12-28T17:05:18.899963+01:00",
+          "marketDate": "2026-12-28",
+          "marketTime": "16:49:00",
+          "close": 1.255,
+          "open": 1.24,
+          "high": 1.29,
+          "low": 1.23
         }
       ]
     },
@@ -186,61 +174,25 @@
           "checkedAt": "2026-12-26T10:24:06.820889+01:00"
         },
         "14:35": {
-          "date": "2026-10-26",
-          "time": "15:02:08",
-          "close": 79601.0,
-          "open": 79601.0,
-          "high": 79601.0,
-          "low": 79601.0,
-          "checkedAt": "2026-10-26T15:02:06.593031+01:00"
+          "date": "2026-12-28",
+          "time": "17:05:22",
+          "close": 48472.0,
+          "open": 48472.0,
+          "high": 48472.0,
+          "low": 48472.0,
+          "checkedAt": "2026-12-28T17:05:18.899963+01:00"
         }
       },
-      "lastKey": "2026-12-26@09:35",
-      "lastCheck": "2026-12-26T10:24:06.820889+01:00",
-      "lastClose": 49101.0,
+      "lastKey": "2026-12-28@14:35",
+      "lastCheck": "2026-12-28T17:05:18.899963+01:00",
+      "lastClose": 48472.0,
       "lastAlert": {
-        "title": "BTC ↓ 49 101 USD",
-        "body": "Bitcoin: spadek poniżej 75 000 USD. Open 49 101 USD, dzień: 49 101 USD–49 101 USD.",
+        "title": "BTC ↓ 48 472 USD",
+        "body": "Bitcoin: spadek poniżej 75 000 USD. Open 48 472 USD, dzień: 48 472 USD–48 472 USD.",
         "kind": "below",
-        "at": "2026-12-26T10:24:06.820889+01:00"
+        "at": "2026-12-28T17:05:18.899963+01:00"
       },
       "historyPoints": [
-        {
-          "key": "2026-10-24@09:35",
-          "day": "2026-10-24",
-          "slot": "09:35",
-          "checkedAt": "2026-10-24T13:54:37.229290+02:00",
-          "marketDate": "2026-10-24",
-          "marketTime": "13:54:37",
-          "close": 80534.0,
-          "open": 80534.0,
-          "high": 80534.0,
-          "low": 80534.0
-        },
-        {
-          "key": "2026-10-24@14:35",
-          "day": "2026-10-24",
-          "slot": "14:35",
-          "checkedAt": "2026-10-24T20:20:58.523811+02:00",
-          "marketDate": "2026-10-24",
-          "marketTime": "20:20:58",
-          "close": 80283.0,
-          "open": 80283.0,
-          "high": 80283.0,
-          "low": 80283.0
-        },
-        {
-          "key": "2026-10-24@17:35",
-          "day": "2026-10-24",
-          "slot": "17:35",
-          "checkedAt": "2026-10-24T17:35:30.906266+02:00",
-          "marketDate": "2026-10-24",
-          "marketTime": "17:35:31",
-          "close": 79446.0,
-          "open": 79446.0,
-          "high": 79446.0,
-          "low": 79446.0
-        },
         {
           "key": "2026-10-25@09:35",
           "day": "2026-10-25",
@@ -324,6 +276,18 @@
           "open": 49101.0,
           "high": 49101.0,
           "low": 49101.0
+        },
+        {
+          "key": "2026-12-28@14:35",
+          "day": "2026-12-28",
+          "slot": "14:35",
+          "checkedAt": "2026-12-28T17:05:18.899963+01:00",
+          "marketDate": "2026-12-28",
+          "marketTime": "17:05:22",
+          "close": 48472.0,
+          "open": 48472.0,
+          "high": 48472.0,
+          "low": 48472.0
         }
       ]
     }
@@ -333,18 +297,18 @@
       "etf_drawdown_sgln"
     ],
     "alertHistory": {
-      "etf_drawdown_sgln": "2026-12-26T10:24:06.820889+01:00"
+      "etf_drawdown_sgln": "2026-12-28T17:05:18.899963+01:00"
     },
-    "lastCheck": "2026-12-26T10:24:06.820889+01:00",
-    "fxRate": 4.1227,
+    "lastCheck": "2026-12-28T17:05:18.899963+01:00",
+    "fxRate": 4.1546,
     "totalUsd": 0.0,
     "totalPln": 0.0,
-    "pctToBreakEven": 21.28,
+    "pctToBreakEven": 20.35,
     "alertLevel": "yellow",
     "alertCount": 1,
     "lastAlert": {
       "title": "INVEST Alert: SGLN.L -17.1% od szczytu",
-      "body": "AKTYWNE ALERTY:\n🟡 SGLN.L -17.1% od szczytu — SGLN.L spadł o 17.07% od lokalnego szczytu (6655.00 GBp z 2026-08-24). Próg: -15.0%.\n\nWartość portfela: 0.00 USD / 0.00 PLN\nUSD/PLN: 4.1227 PLN | Próg break-even: 5.00 PLN (brakuje +21.28% / +0.8773 PLN)\nUwaga: ustaw liczbę jednostek (shares) w data/config.json, aby wyliczać wartość portfela i alokację.\n\nPozycje:\n- IB01.L: 123.20 USD | od szczytu: -1.08% | 0.0 szt. = 0.00 USD\n- IWDA.L: 141.25 USD | od szczytu: -5.73% | 0.0 szt. = 0.00 USD\n- CSPX.L: 799.88 USD | od szczytu: -5.76% | 0.0 szt. = 0.00 USD\n- SGLN.L: 70.62 USD (GBp→USD) | od szczytu: -17.07% | 0.0 szt. = 0.00 USD\n\nStan z: 2026-12-26T10:24:06.820889+01:00",
+      "body": "AKTYWNE ALERTY:\n🟡 SGLN.L -17.1% od szczytu — SGLN.L spadł o 17.07% od lokalnego szczytu (6655.00 GBp z 2026-08-24). Próg: -15.0%.\n\nWartość portfela: 0.00 USD / 0.00 PLN\nUSD/PLN: 4.1546 PLN | Próg break-even: 5.00 PLN (brakuje +20.35% / +0.8454 PLN)\nUwaga: ustaw liczbę jednostek (shares) w data/config.json, aby wyliczać wartość portfela i alokację.\n\nPozycje:\n- IB01.L: 123.19 USD | od szczytu: -1.09% | 0.0 szt. = 0.00 USD\n- IWDA.L: 141.22 USD | od szczytu: -5.75% | 0.0 szt. = 0.00 USD\n- CSPX.L: 800.22 USD | od szczytu: -5.72% | 0.0 szt. = 0.00 USD\n- SGLN.L: 70.50 USD (GBp→USD) | od szczytu: -17.07% | 0.0 szt. = 0.00 USD\n\nStan z: 2026-12-28T17:05:18.899963+01:00",
       "level": "yellow",
       "channels": [
         "push"
@@ -352,7 +316,7 @@
       "alertIds": [
         "etf_drawdown_sgln"
       ],
-      "at": "2026-12-26T10:24:06.820889+01:00"
+      "at": "2026-12-28T17:05:18.899963+01:00"
     }
   }
 }
