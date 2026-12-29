@@ -261,18 +261,18 @@
       "etf_drawdown_sgln"
     ],
     "alertHistory": {
-      "etf_drawdown_sgln": "2026-12-28T17:05:18.899963+01:00"
+      "etf_drawdown_sgln": "2026-12-30T00:21:44.829196+01:00"
     },
-    "lastCheck": "2026-12-29T15:50:03.374462+01:00",
-    "fxRate": 4.1567,
+    "lastCheck": "2026-12-30T00:21:44.829196+01:00",
+    "fxRate": 4.1682,
     "totalUsd": 0.0,
     "totalPln": 0.0,
-    "pctToBreakEven": 20.29,
+    "pctToBreakEven": 19.96,
     "alertLevel": "yellow",
     "alertCount": 1,
     "lastAlert": {
-      "title": "INVEST Alert: SGLN.L -17.1% od szczytu",
-      "body": "AKTYWNE ALERTY:\n🟡 SGLN.L -17.1% od szczytu — SGLN.L spadł o 17.07% od lokalnego szczytu (6655.00 GBp z 2026-08-24). Próg: -15.0%.\n\nWartość portfela: 0.00 USD / 0.00 PLN\nUSD/PLN: 4.1546 PLN | Próg break-even: 5.00 PLN (brakuje +20.35% / +0.8454 PLN)\nUwaga: ustaw liczbę jednostek (shares) w data/config.json, aby wyliczać wartość portfela i alokację.\n\nPozycje:\n- IB01.L: 123.19 USD | od szczytu: -1.09% | 0.0 szt. = 0.00 USD\n- IWDA.L: 141.22 USD | od szczytu: -5.75% | 0.0 szt. = 0.00 USD\n- CSPX.L: 800.22 USD | od szczytu: -5.72% | 0.0 szt. = 0.00 USD\n- SGLN.L: 70.50 USD (GBp→USD) | od szczytu: -17.07% | 0.0 szt. = 0.00 USD\n\nStan z: 2026-12-28T17:05:18.899963+01:00",
+      "title": "INVEST Alert: SGLN.L -18.7% od szczytu",
+      "body": "AKTYWNE ALERTY:\n🟡 SGLN.L -18.7% od szczytu — SGLN.L spadł o 18.72% od lokalnego szczytu (6655.00 GBp z 2026-08-24). Próg: -15.0%.\n\nWartość portfela: 0.00 USD / 0.00 PLN\nUSD/PLN: 4.1682 PLN | Próg break-even: 5.00 PLN (brakuje +19.96% / +0.8318 PLN)\nUwaga: ustaw liczbę jednostek (shares) w data/config.json, aby wyliczać wartość portfela i alokację.\n\nPozycje:\n- IB01.L: 123.20 USD | od szczytu: -1.08% | 0.0 szt. = 0.00 USD\n- IWDA.L: 141.18 USD | od szczytu: -5.77% | 0.0 szt. = 0.00 USD\n- CSPX.L: 799.66 USD | od szczytu: -5.79% | 0.0 szt. = 0.00 USD\n- SGLN.L: 68.86 USD (GBp→USD) | od szczytu: -18.72% | 0.0 szt. = 0.00 USD\n\nStan z: 2026-12-30T00:21:44.829196+01:00",
       "level": "yellow",
       "channels": [
         "push"
@@ -280,7 +280,7 @@
       "alertIds": [
         "etf_drawdown_sgln"
       ],
-      "at": "2026-12-28T17:05:18.899963+01:00"
+      "at": "2026-12-30T00:21:44.829196+01:00"
     }
   }
 }
