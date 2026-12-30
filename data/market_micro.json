@@ -3,265 +3,265 @@
     "oml": {
       "symbol": "OML",
       "source": "gragieldowa.pl",
-      "scrapedAt": "2026-12-30T00:21:44.829196+01:00",
+      "scrapedAt": "2026-12-30T14:57:49.475194+01:00",
       "marketDate": "2026-12-30",
-      "updatedAt": "2026-12-30T17:00:31+01:00",
+      "updatedAt": "2026-12-30T14:21:22+01:00",
       "delayMinutes": 15,
       "book": {
         "bids": [
           {
-            "price": 1.315,
-            "volume": 3,
-            "value": 3.95,
+            "price": 1.395,
+            "volume": 394,
+            "value": 549.63,
             "orders": 1
           },
           {
-            "price": 1.285,
-            "volume": 640,
-            "value": 822.4,
+            "price": 1.39,
+            "volume": 117,
+            "value": 162.63,
             "orders": 1
           },
           {
-            "price": 1.28,
-            "volume": 3703,
-            "value": 4739.84,
+            "price": 1.385,
+            "volume": 6433,
+            "value": 8909.71,
             "orders": 3
           },
           {
-            "price": 1.27,
-            "volume": 4626,
-            "value": 5875.02,
-            "orders": 5
+            "price": 1.38,
+            "volume": 15308,
+            "value": 21125.04,
+            "orders": 4
           },
           {
-            "price": 1.265,
-            "volume": 1122,
-            "value": 1419.33,
-            "orders": 2
+            "price": 1.375,
+            "volume": 18623,
+            "value": 25606.63,
+            "orders": 4
           }
         ],
         "asks": [
           {
-            "price": 1.32,
-            "volume": 2530,
-            "value": 3339.6,
-            "orders": 3
+            "price": 1.425,
+            "volume": 589,
+            "value": 839.33,
+            "orders": 2
           },
           {
-            "price": 1.325,
-            "volume": 1000,
-            "value": 1325.0,
-            "orders": 1
+            "price": 1.43,
+            "volume": 7054,
+            "value": 10087.22,
+            "orders": 5
           },
           {
-            "price": 1.33,
-            "volume": 4218,
-            "value": 5609.94,
-            "orders": 1
+            "price": 1.435,
+            "volume": 1900,
+            "value": 2726.5,
+            "orders": 2
           },
           {
-            "price": 1.335,
-            "volume": 1000,
-            "value": 1335.0,
-            "orders": 1
+            "price": 1.44,
+            "volume": 8257,
+            "value": 11890.08,
+            "orders": 2
           },
           {
-            "price": 1.34,
-            "volume": 400,
-            "value": 536.0,
-            "orders": 1
+            "price": 1.445,
+            "volume": 5070,
+            "value": 7326.15,
+            "orders": 4
           }
         ],
-        "topBid": 1.315,
-        "topAsk": 1.32,
-        "spread": 0.005,
+        "topBid": 1.395,
+        "topAsk": 1.425,
+        "spread": 0.03,
         "stale": false,
-        "updatedAt": "2026-12-30T17:00:31+01:00"
+        "updatedAt": "2026-12-30T14:21:22+01:00"
       },
       "trades": {
         "latest": [
           {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
+            "time": "14:21:22",
+            "price": 1.43,
+            "volume": 285954,
+            "timestamp": "2026-12-30T14:21:22+01:00"
           },
           {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
+            "time": "14:21:22",
+            "price": 1.43,
+            "volume": 285954,
+            "timestamp": "2026-12-30T14:21:22+01:00"
           },
           {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
+            "time": "14:20:25",
+            "price": 1.39,
+            "volume": 285944,
+            "timestamp": "2026-12-30T14:20:25+01:00"
           },
           {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
+            "time": "14:20:25",
+            "price": 1.4,
+            "volume": 285931,
+            "timestamp": "2026-12-30T14:20:25+01:00"
           },
           {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
+            "time": "14:20:25",
+            "price": 1.4,
+            "volume": 285836,
+            "timestamp": "2026-12-30T14:20:25+01:00"
           },
           {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
+            "time": "14:20:25",
+            "price": 1.39,
+            "volume": 285944,
+            "timestamp": "2026-12-30T14:20:25+01:00"
           },
           {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
+            "time": "14:20:25",
+            "price": 1.4,
+            "volume": 285931,
+            "timestamp": "2026-12-30T14:20:25+01:00"
           },
           {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
+            "time": "14:20:25",
+            "price": 1.4,
+            "volume": 285836,
+            "timestamp": "2026-12-30T14:20:25+01:00"
           },
           {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
+            "time": "14:20:24",
+            "price": 1.42,
+            "volume": 285444,
+            "timestamp": "2026-12-30T14:20:24+01:00"
           },
           {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
+            "time": "14:20:24",
+            "price": 1.42,
+            "volume": 284618,
+            "timestamp": "2026-12-30T14:20:24+01:00"
           },
           {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
+            "time": "14:20:24",
+            "price": 1.42,
+            "volume": 285444,
+            "timestamp": "2026-12-30T14:20:24+01:00"
           },
           {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
+            "time": "14:20:24",
+            "price": 1.42,
+            "volume": 284618,
+            "timestamp": "2026-12-30T14:20:24+01:00"
           },
           {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
+            "time": "14:17:10",
+            "price": 1.4,
+            "volume": 284444,
+            "timestamp": "2026-12-30T14:17:10+01:00"
           },
           {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
+            "time": "14:17:10",
+            "price": 1.4,
+            "volume": 284444,
+            "timestamp": "2026-12-30T14:17:10+01:00"
           },
           {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
+            "time": "14:08:21",
+            "price": 1.42,
+            "volume": 284439,
+            "timestamp": "2026-12-30T14:08:21+01:00"
           },
           {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
+            "time": "14:08:21",
+            "price": 1.42,
+            "volume": 284439,
+            "timestamp": "2026-12-30T14:08:21+01:00"
           },
           {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
+            "time": "14:00:33",
+            "price": 1.42,
+            "volume": 284438,
+            "timestamp": "2026-12-30T14:00:33+01:00"
           },
           {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
+            "time": "14:00:33",
+            "price": 1.42,
+            "volume": 284438,
+            "timestamp": "2026-12-30T14:00:33+01:00"
           },
           {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
+            "time": "13:45:08",
+            "price": 1.39,
+            "volume": 284428,
+            "timestamp": "2026-12-30T13:45:08+01:00"
           },
           {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
+            "time": "13:44:47",
+            "price": 1.4,
+            "volume": 284179,
+            "timestamp": "2026-12-30T13:44:47+01:00"
           },
           {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
+            "time": "13:43:41",
+            "price": 1.39,
+            "volume": 282704,
+            "timestamp": "2026-12-30T13:43:41+01:00"
           },
           {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
+            "time": "13:43:41",
+            "price": 1.39,
+            "volume": 282289,
+            "timestamp": "2026-12-30T13:43:41+01:00"
           },
           {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
+            "time": "13:43:41",
+            "price": 1.39,
+            "volume": 282704,
+            "timestamp": "2026-12-30T13:43:41+01:00"
           },
           {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
+            "time": "13:43:41",
+            "price": 1.39,
+            "volume": 282289,
+            "timestamp": "2026-12-30T13:43:41+01:00"
           },
           {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
+            "time": "13:43:41",
+            "price": 1.39,
+            "volume": 282704,
+            "timestamp": "2026-12-30T13:43:41+01:00"
           }
         ],
-        "latestTimestamp": "2026-12-30T17:00:31+01:00",
-        "count": 428,
+        "latestTimestamp": "2026-12-30T14:21:22+01:00",
+        "count": 780,
         "verified": false,
         "source": "gragieldowa.pl (niezweryfikowane)"
       },
       "metrics": {
         "tradesVerified": false,
-        "orderBookImbalance": 0.0492,
-        "bidVolumeTop": 10094,
-        "askVolumeTop": 9148,
-        "tradeCount1h": 88,
-        "avgTradeSize1h": 133470.74,
+        "orderBookImbalance": 0.2825,
+        "bidVolumeTop": 40875,
+        "askVolumeTop": 22870,
+        "tradeCount1h": 48,
+        "avgTradeSize1h": 282781.92,
         "uptickVolume1h": null,
         "downtickVolume1h": null,
         "flatVolume1h": null,
         "pressureDominance1h": null,
-        "totalVolume1h": 11745425,
-        "tradeCount5m": 62,
-        "avgTradeSize5m": 146685.37,
+        "totalVolume1h": 13573532,
+        "tradeCount5m": 14,
+        "avgTradeSize5m": 285453.0,
         "uptickVolume5m": null,
         "downtickVolume5m": null,
         "pressureDominance5m": null,
-        "totalVolume5m": 9094493,
+        "totalVolume5m": 3996342,
         "cumulativeDelta5m": null
       },
       "pressure1h": {
-        "windowStart": "2026-12-30T16:00:31+01:00",
-        "windowEnd": "2026-12-30T17:00:31+01:00",
-        "tradeCount": 88,
-        "totalVolume": 11745425,
-        "avgTradeSize": 133470.74,
+        "windowStart": "2026-12-30T13:21:22+01:00",
+        "windowEnd": "2026-12-30T14:21:22+01:00",
+        "tradeCount": 48,
+        "totalVolume": 13573532,
+        "avgTradeSize": 282781.92,
         "uptickVolume": null,
         "downtickVolume": null,
         "flatVolume": null,
@@ -269,163 +269,163 @@
         "cumulativeDelta": null,
         "latestTrades": [
           {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
+            "time": "14:21:22",
+            "price": 1.43,
+            "volume": 285954,
+            "timestamp": "2026-12-30T14:21:22+01:00"
           },
           {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
+            "time": "14:21:22",
+            "price": 1.43,
+            "volume": 285954,
+            "timestamp": "2026-12-30T14:21:22+01:00"
           },
           {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
+            "time": "14:20:25",
+            "price": 1.39,
+            "volume": 285944,
+            "timestamp": "2026-12-30T14:20:25+01:00"
           },
           {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
+            "time": "14:20:25",
+            "price": 1.4,
+            "volume": 285931,
+            "timestamp": "2026-12-30T14:20:25+01:00"
           },
           {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
+            "time": "14:20:25",
+            "price": 1.4,
+            "volume": 285836,
+            "timestamp": "2026-12-30T14:20:25+01:00"
           },
           {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
+            "time": "14:20:25",
+            "price": 1.39,
+            "volume": 285944,
+            "timestamp": "2026-12-30T14:20:25+01:00"
           },
           {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
+            "time": "14:20:25",
+            "price": 1.4,
+            "volume": 285931,
+            "timestamp": "2026-12-30T14:20:25+01:00"
           },
           {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
+            "time": "14:20:25",
+            "price": 1.4,
+            "volume": 285836,
+            "timestamp": "2026-12-30T14:20:25+01:00"
           },
           {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
+            "time": "14:20:24",
+            "price": 1.42,
+            "volume": 285444,
+            "timestamp": "2026-12-30T14:20:24+01:00"
           },
           {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
+            "time": "14:20:24",
+            "price": 1.42,
+            "volume": 284618,
+            "timestamp": "2026-12-30T14:20:24+01:00"
           },
           {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
+            "time": "14:20:24",
+            "price": 1.42,
+            "volume": 285444,
+            "timestamp": "2026-12-30T14:20:24+01:00"
           },
           {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
+            "time": "14:20:24",
+            "price": 1.42,
+            "volume": 284618,
+            "timestamp": "2026-12-30T14:20:24+01:00"
           },
           {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
+            "time": "14:17:10",
+            "price": 1.4,
+            "volume": 284444,
+            "timestamp": "2026-12-30T14:17:10+01:00"
           },
           {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
+            "time": "14:17:10",
+            "price": 1.4,
+            "volume": 284444,
+            "timestamp": "2026-12-30T14:17:10+01:00"
           },
           {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
+            "time": "14:08:21",
+            "price": 1.42,
+            "volume": 284439,
+            "timestamp": "2026-12-30T14:08:21+01:00"
           },
           {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
+            "time": "14:08:21",
+            "price": 1.42,
+            "volume": 284439,
+            "timestamp": "2026-12-30T14:08:21+01:00"
           },
           {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
+            "time": "14:00:33",
+            "price": 1.42,
+            "volume": 284438,
+            "timestamp": "2026-12-30T14:00:33+01:00"
           },
           {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
+            "time": "14:00:33",
+            "price": 1.42,
+            "volume": 284438,
+            "timestamp": "2026-12-30T14:00:33+01:00"
           },
           {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
+            "time": "13:45:08",
+            "price": 1.39,
+            "volume": 284428,
+            "timestamp": "2026-12-30T13:45:08+01:00"
           },
           {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
+            "time": "13:44:47",
+            "price": 1.4,
+            "volume": 284179,
+            "timestamp": "2026-12-30T13:44:47+01:00"
           },
           {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
+            "time": "13:43:41",
+            "price": 1.39,
+            "volume": 282704,
+            "timestamp": "2026-12-30T13:43:41+01:00"
           },
           {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
+            "time": "13:43:41",
+            "price": 1.39,
+            "volume": 282289,
+            "timestamp": "2026-12-30T13:43:41+01:00"
           },
           {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
+            "time": "13:43:41",
+            "price": 1.39,
+            "volume": 282704,
+            "timestamp": "2026-12-30T13:43:41+01:00"
           },
           {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
+            "time": "13:43:41",
+            "price": 1.39,
+            "volume": 282289,
+            "timestamp": "2026-12-30T13:43:41+01:00"
           },
           {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
+            "time": "13:43:41",
+            "price": 1.39,
+            "volume": 282704,
+            "timestamp": "2026-12-30T13:43:41+01:00"
           }
         ]
       },
       "pressure5m": {
-        "windowStart": "2026-12-30T16:55:31+01:00",
-        "windowEnd": "2026-12-30T17:00:31+01:00",
-        "tradeCount": 62,
-        "totalVolume": 9094493,
-        "avgTradeSize": 146685.37,
+        "windowStart": "2026-12-30T14:16:22+01:00",
+        "windowEnd": "2026-12-30T14:21:22+01:00",
+        "tradeCount": 14,
+        "totalVolume": 3996342,
+        "avgTradeSize": 285453.0,
         "uptickVolume": null,
         "downtickVolume": null,
         "flatVolume": null,
@@ -433,189 +433,103 @@
         "cumulativeDelta": null,
         "latestTrades": [
           {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
+            "time": "14:21:22",
+            "price": 1.43,
+            "volume": 285954,
+            "timestamp": "2026-12-30T14:21:22+01:00"
           },
           {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
+            "time": "14:21:22",
+            "price": 1.43,
+            "volume": 285954,
+            "timestamp": "2026-12-30T14:21:22+01:00"
           },
           {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
+            "time": "14:20:25",
+            "price": 1.39,
+            "volume": 285944,
+            "timestamp": "2026-12-30T14:20:25+01:00"
           },
           {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
+            "time": "14:20:25",
+            "price": 1.4,
+            "volume": 285931,
+            "timestamp": "2026-12-30T14:20:25+01:00"
           },
           {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
+            "time": "14:20:25",
+            "price": 1.4,
+            "volume": 285836,
+            "timestamp": "2026-12-30T14:20:25+01:00"
           },
           {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
+            "time": "14:20:25",
+            "price": 1.39,
+            "volume": 285944,
+            "timestamp": "2026-12-30T14:20:25+01:00"
           },
           {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
+            "time": "14:20:25",
+            "price": 1.4,
+            "volume": 285931,
+            "timestamp": "2026-12-30T14:20:25+01:00"
           },
           {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
+            "time": "14:20:25",
+            "price": 1.4,
+            "volume": 285836,
+            "timestamp": "2026-12-30T14:20:25+01:00"
           },
           {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
+            "time": "14:20:24",
+            "price": 1.42,
+            "volume": 285444,
+            "timestamp": "2026-12-30T14:20:24+01:00"
           },
           {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
+            "time": "14:20:24",
+            "price": 1.42,
+            "volume": 284618,
+            "timestamp": "2026-12-30T14:20:24+01:00"
           },
           {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
+            "time": "14:20:24",
+            "price": 1.42,
+            "volume": 285444,
+            "timestamp": "2026-12-30T14:20:24+01:00"
           },
           {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
+            "time": "14:20:24",
+            "price": 1.42,
+            "volume": 284618,
+            "timestamp": "2026-12-30T14:20:24+01:00"
           },
           {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
+            "time": "14:17:10",
+            "price": 1.4,
+            "volume": 284444,
+            "timestamp": "2026-12-30T14:17:10+01:00"
           },
           {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
-          },
-          {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
-          },
-          {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
-          },
-          {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
-          },
-          {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
-          },
-          {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
-          },
-          {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
-          },
-          {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
-          },
-          {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
-          },
-          {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
-          },
-          {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
-          },
-          {
-            "time": "17:00:31",
-            "price": 1.32,
-            "volume": 146699,
-            "timestamp": "2026-12-30T17:00:31+01:00"
+            "time": "14:17:10",
+            "price": 1.4,
+            "volume": 284444,
+            "timestamp": "2026-12-30T14:17:10+01:00"
           }
         ]
       },
       "signals": {
-        "bookWall": {
-          "side": "bid",
-          "price": 1.27,
-          "volume": 4626,
-          "orders": 5,
-          "strengthVsMedian": 4.12,
-          "message": "BID wall detected at 1.27"
-        },
+        "bookWall": null,
         "volumeSpike": null,
         "rollingImbalance5m": {
           "points": 1,
-          "sum": 0.0492,
-          "avg": 0.0492,
+          "sum": 0.2825,
+          "avg": 0.2825,
           "cumulativeDelta": null,
           "message": "buy pressure trend"
         }
       },
       "snapshots": [
-        {
-          "scrapedAt": "2026-09-18T14:07:16.539813+02:00",
-          "updatedAt": "2026-09-18T13:52:21+02:00",
-          "orderBookImbalance": 0.3747,
-          "pressureDominance5m": 1.0,
-          "cumulativeDelta5m": 53,
-          "totalVolume5m": 948,
-          "tradeCount5m": 3,
-          "bookWallSide": "bid",
-          "bookWallPrice": 2.2,
-          "volumeSpikeRatio": null,
-          "tradesVerified": true
-        },
         {
           "scrapedAt": "2026-09-18T14:08:04.223746+02:00",
           "updatedAt": "2026-09-18T13:52:21+02:00",
@@ -1538,9 +1452,22 @@
           "bookWallPrice": 1.27,
           "volumeSpikeRatio": null,
           "tradesVerified": false
+        },
+        {
+          "scrapedAt": "2026-12-30T14:57:49.475194+01:00",
+          "updatedAt": "2026-12-30T14:21:22+01:00",
+          "orderBookImbalance": 0.2825,
+          "pressureDominance5m": null,
+          "cumulativeDelta5m": null,
+          "totalVolume5m": 3996342,
+          "tradeCount5m": 14,
+          "bookWallSide": null,
+          "bookWallPrice": null,
+          "volumeSpikeRatio": null,
+          "tradesVerified": false
         }
       ]
     }
   },
-  "updatedAt": "2026-12-30T00:21:44.829196+01:00"
+  "updatedAt": "2026-12-30T14:57:49.475194+01:00"
 }
