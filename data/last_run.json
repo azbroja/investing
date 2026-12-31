@@ -251,11 +251,11 @@
     "alertHistory": {
       "etf_drawdown_sgln": "2026-12-31T15:13:09.725530+01:00"
     },
-    "lastCheck": "2026-12-31T15:13:09.725530+01:00",
-    "fxRate": 4.1964,
+    "lastCheck": "2027-01-01T00:21:59.424221+01:00",
+    "fxRate": 4.203,
     "totalUsd": 0.0,
     "totalPln": 0.0,
-    "pctToBreakEven": 19.15,
+    "pctToBreakEven": 18.96,
     "alertLevel": "yellow",
     "alertCount": 1,
     "lastAlert": {
