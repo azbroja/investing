@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2027-01-01T15:47:08.813303+01:00",
+  "updatedAt": "2027-01-02T00:26:30.657587+01:00",
   "name": "Portfel USD/LSE",
   "fx": {
     "pair": "USD/PLN",
     "rate": 4.203,
     "source": "yahoo",
     "marketAt": "2027-01-01T00:18:56+01:00",
-    "gbpUsd": 1.2667,
+    "gbpUsd": 1.2677,
     "alertHigh": 4.4,
     "alertLow": 3.9
   },
@@ -130,8 +130,8 @@
       "quoteCurrency": "GBp",
       "currencyConversion": "GBp→USD",
       "priceNative": 5426.0,
-      "priceUsd": 68.7311,
-      "pricePln": 288.877,
+      "priceUsd": 68.7854,
+      "pricePln": 289.105,
       "peakNative": 6655.0,
       "peakDate": "2026-08-24",
       "drawdownPct": -18.47,
