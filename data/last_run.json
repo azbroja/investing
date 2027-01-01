@@ -36,17 +36,17 @@
           "checkedAt": "2026-10-27T11:14:53.291498+01:00"
         },
         "14:30": {
-          "date": "2026-12-31",
+          "date": "2027-01-01",
           "time": "30 gru 16:59",
           "close": 1.4,
           "open": 1.32,
           "high": 1.45,
           "low": 1.32,
-          "checkedAt": "2026-12-31T15:13:09.725530+01:00"
+          "checkedAt": "2027-01-01T15:47:08.813303+01:00"
         }
       },
-      "lastKey": "2026-12-31@14:30",
-      "lastCheck": "2026-12-31T15:13:09.725530+01:00",
+      "lastKey": "2027-01-01@14:30",
+      "lastCheck": "2027-01-01T15:47:08.813303+01:00",
       "lastClose": 1.4,
       "lastAlert": {
         "title": "OML ↓ 1.47 PLN",
@@ -55,18 +55,6 @@
         "at": "2026-10-27T11:14:53.291498+01:00"
       },
       "historyPoints": [
-        {
-          "key": "2026-10-27@09:30",
-          "day": "2026-10-27",
-          "slot": "09:30",
-          "checkedAt": "2026-10-27T11:14:53.291498+01:00",
-          "marketDate": "2026-10-27",
-          "marketTime": "10:59:00",
-          "close": 1.47,
-          "open": 1.58,
-          "high": 1.58,
-          "low": 1.45
-        },
         {
           "key": "2026-12-28@14:30",
           "day": "2026-12-28",
@@ -126,6 +114,18 @@
           "open": 1.32,
           "high": 1.45,
           "low": 1.32
+        },
+        {
+          "key": "2027-01-01@14:30",
+          "day": "2027-01-01",
+          "slot": "14:30",
+          "checkedAt": "2027-01-01T15:47:08.813303+01:00",
+          "marketDate": "2027-01-01",
+          "marketTime": "30 gru 16:59",
+          "close": 1.4,
+          "open": 1.32,
+          "high": 1.45,
+          "low": 1.32
         }
       ]
     },
@@ -150,37 +150,25 @@
           "checkedAt": "2026-12-26T10:24:06.820889+01:00"
         },
         "14:35": {
-          "date": "2026-12-31",
-          "time": "15:13:13",
-          "close": 50968.0,
-          "open": 50968.0,
-          "high": 50968.0,
-          "low": 50968.0,
-          "checkedAt": "2026-12-31T15:13:09.725530+01:00"
+          "date": "2027-01-01",
+          "time": "15:47:11",
+          "close": 48906.0,
+          "open": 48906.0,
+          "high": 48906.0,
+          "low": 48906.0,
+          "checkedAt": "2027-01-01T15:47:08.813303+01:00"
         }
       },
-      "lastKey": "2026-12-31@14:35",
-      "lastCheck": "2026-12-31T15:13:09.725530+01:00",
-      "lastClose": 50968.0,
+      "lastKey": "2027-01-01@14:35",
+      "lastCheck": "2027-01-01T15:47:08.813303+01:00",
+      "lastClose": 48906.0,
       "lastAlert": {
-        "title": "BTC ↓ 50 968 USD",
-        "body": "Bitcoin: spadek poniżej 75 000 USD. Open 50 968 USD, dzień: 50 968 USD–50 968 USD.",
+        "title": "BTC ↓ 48 906 USD",
+        "body": "Bitcoin: spadek poniżej 75 000 USD. Open 48 906 USD, dzień: 48 906 USD–48 906 USD.",
         "kind": "below",
-        "at": "2026-12-31T15:13:09.725530+01:00"
+        "at": "2027-01-01T15:47:08.813303+01:00"
       },
       "historyPoints": [
-        {
-          "key": "2026-12-26@09:35",
-          "day": "2026-12-26",
-          "slot": "09:35",
-          "checkedAt": "2026-12-26T10:24:06.820889+01:00",
-          "marketDate": "2026-12-26",
-          "marketTime": "10:24:09",
-          "close": 49101.0,
-          "open": 49101.0,
-          "high": 49101.0,
-          "low": 49101.0
-        },
         {
           "key": "2026-12-28@14:35",
           "day": "2026-12-28",
@@ -240,6 +228,18 @@
           "open": 50968.0,
           "high": 50968.0,
           "low": 50968.0
+        },
+        {
+          "key": "2027-01-01@14:35",
+          "day": "2027-01-01",
+          "slot": "14:35",
+          "checkedAt": "2027-01-01T15:47:08.813303+01:00",
+          "marketDate": "2027-01-01",
+          "marketTime": "15:47:11",
+          "close": 48906.0,
+          "open": 48906.0,
+          "high": 48906.0,
+          "low": 48906.0
         }
       ]
     }
@@ -249,9 +249,9 @@
       "etf_drawdown_sgln"
     ],
     "alertHistory": {
-      "etf_drawdown_sgln": "2026-12-31T15:13:09.725530+01:00"
+      "etf_drawdown_sgln": "2027-01-01T15:47:08.813303+01:00"
     },
-    "lastCheck": "2027-01-01T00:21:59.424221+01:00",
+    "lastCheck": "2027-01-01T15:47:08.813303+01:00",
     "fxRate": 4.203,
     "totalUsd": 0.0,
     "totalPln": 0.0,
@@ -260,7 +260,7 @@
     "alertCount": 1,
     "lastAlert": {
       "title": "INVEST Alert: SGLN.L -18.5% od szczytu",
-      "body": "AKTYWNE ALERTY:\n🟡 SGLN.L -18.5% od szczytu — SGLN.L spadł o 18.47% od lokalnego szczytu (6655.00 GBp z 2026-08-24). Próg: -15.0%.\n\nWartość portfela: 0.00 USD / 0.00 PLN\nUSD/PLN: 4.1964 PLN | Próg break-even: 5.00 PLN (brakuje +19.15% / +0.8036 PLN)\nUwaga: ustaw liczbę jednostek (shares) w data/config.json, aby wyliczać wartość portfela i alokację.\n\nPozycje:\n- IB01.L: 123.28 USD | od szczytu: -1.02% | 0.0 szt. = 0.00 USD\n- IWDA.L: 139.67 USD | od szczytu: -6.78% | 0.0 szt. = 0.00 USD\n- CSPX.L: 789.74 USD | od szczytu: -6.95% | 0.0 szt. = 0.00 USD\n- SGLN.L: 68.96 USD (GBp→USD) | od szczytu: -18.47% | 0.0 szt. = 0.00 USD\n\nStan z: 2026-12-31T15:13:09.725530+01:00",
+      "body": "AKTYWNE ALERTY:\n🟡 SGLN.L -18.5% od szczytu — SGLN.L spadł o 18.47% od lokalnego szczytu (6655.00 GBp z 2026-08-24). Próg: -15.0%.\n\nWartość portfela: 0.00 USD / 0.00 PLN\nUSD/PLN: 4.2030 PLN | Próg break-even: 5.00 PLN (brakuje +18.96% / +0.7970 PLN)\nUwaga: ustaw liczbę jednostek (shares) w data/config.json, aby wyliczać wartość portfela i alokację.\n\nPozycje:\n- IB01.L: 123.28 USD | od szczytu: -1.02% | 0.0 szt. = 0.00 USD\n- IWDA.L: 139.67 USD | od szczytu: -6.78% | 0.0 szt. = 0.00 USD\n- CSPX.L: 789.74 USD | od szczytu: -6.95% | 0.0 szt. = 0.00 USD\n- SGLN.L: 68.73 USD (GBp→USD) | od szczytu: -18.47% | 0.0 szt. = 0.00 USD\n\nStan z: 2027-01-01T15:47:08.813303+01:00",
       "level": "yellow",
       "channels": [
         "push"
@@ -268,7 +268,7 @@
       "alertIds": [
         "etf_drawdown_sgln"
       ],
-      "at": "2026-12-31T15:13:09.725530+01:00"
+      "at": "2027-01-01T15:47:08.813303+01:00"
     }
   }
 }
